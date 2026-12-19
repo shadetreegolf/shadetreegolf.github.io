@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shade Tree Golf Club App</title>
+<meta name="description" content="First app mockup, dark and light.">
+<meta property="og:title" content="Shade Tree Golf Club App">
+<meta property="og:description" content="First app mockup, dark and light.">
+<meta property="og:image" content="https://shadetreegolf.github.io/preview.jpg?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#24241F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --charcoal:#24241F; --parchment:#E7DFC2; --brass:#817657; --cypress:#3D4839; --ivory:#F5F0E3;
+  --serif:Archivo,"Helvetica Neue",Arial,sans-serif; --sans:Inter,-apple-system,system-ui,sans-serif;
+}
+html[data-theme=dark]{
+  --stage:#24241F; --bg:#24241F; --surface:#2E2E28; --surface2:#383831; --line:rgba(231,223,194,.13);
+  --text:#F5F0E3; --muted:rgba(245,240,227,.62); --soft:#E7DFC2; --feature:#3D4839; --feature-text:#F5F0E3;
+  --cta:#E7DFC2; --cta-text:#24241F; --bezel:#0d0d0b; --glow:rgba(231,223,194,.55);
+}
+html[data-theme=light]{
+  --stage:#F5F0E3; --bg:#E7DFC2; --surface:#F5F0E3; --surface2:#EDE6CF; --line:rgba(36,36,31,.14);
+  --text:#24241F; --muted:rgba(36,36,31,.66); --soft:#3D4839; --feature:#3D4839; --feature-text:#F5F0E3;
+  --cta:#3D4839; --cta-text:#F5F0E3; --bezel:#24241F; --glow:rgba(129,118,87,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--stage);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums;transition:background .4s;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.stage{height:100%;display:flex;align-items:center;justify-content:center;gap:72px;padding:24px}
+.side{width:300px;display:flex;flex-direction:column;align-items:center;gap:40px}
+.side nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.side nav button,.seg button{padding:9px 14px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--muted)}
+.side nav button.on,.seg button.on{background:var(--cta);color:var(--cta-text);border-color:transparent;font-weight:600}
+.seg{display:flex;gap:8px}
+
+/* lockup */
+.lockup{display:flex;flex-direction:column;align-items:center;color:var(--text)}
+.lockup .mark{width:54px;color:var(--brass)}
+.mark{display:block;aspect-ratio:1750/2159;fill:currentColor}
+.lockup .wm{display:flex;align-items:center;gap:14px;margin-top:16px;font-family:var(--serif);font-weight:600;font-size:25px;letter-spacing:.24em;white-space:nowrap}
+.lockup .wm span{margin-right:-.24em}
+.lockup .wm i{display:block;width:46px;height:1.5px;background:linear-gradient(90deg,transparent,var(--brass))}
+.lockup .wm i:last-child{transform:scaleX(-1)}
+.lockup .sub{margin-top:6px;font-family:var(--serif);font-weight:600;font-size:11.5px;letter-spacing:.42em;margin-right:-.42em}
+.lockup.sm .mark{width:38px}.lockup.sm .wm{font-size:19px;margin-top:12px;gap:10px}.lockup.sm .wm i{width:30px}.lockup.sm .sub{font-size:9.5px}
+
+/* phone */
+.phone-wrap{flex:none;width:390px;height:844px;transform-origin:center}
+.phone{position:relative;width:390px;height:844px;border-radius:54px;background:var(--bg);box-shadow:0 0 0 11px var(--bezel),0 40px 80px rgba(0,0,0,.35);overflow:hidden;transition:background .4s}
+.status{position:absolute;top:0;left:0;right:0;height:50px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 34px 8px;font-size:15px;font-weight:600;z-index:30;pointer-events:none}
+.status:after{content:"";position:absolute;top:11px;left:50%;width:112px;height:32px;margin-left:-56px;border-radius:20px;background:#000}
+.status svg{height:12px;fill:var(--text)}
+.screen{position:absolute;inset:0;padding-top:50px;display:none;flex-direction:column;background:var(--bg);transition:background .4s}
+.screen.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.scroll{flex:1;overflow-y:auto;padding:0 18px 110px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+
+/* splash */
+#splash{align-items:center;justify-content:center;padding:0;cursor:pointer}
+#splash .glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);opacity:0}
+#splash .mark{width:112px;color:var(--brass);position:relative}
+#splash .lockup .wm,#splash .lockup .sub{opacity:0}
+#splash.play .mark{animation:grow 1.5s cubic-bezier(.6,0,.2,1) both,thump .5s 1.5s ease-out}
+#splash.play .glow{animation:glow 2.4s 1.1s ease-out both}
+#splash.play .wm{animation:fade .7s 2.1s both}#splash.play .sub{animation:fade .7s 2.4s both}
+#splash .tap{position:absolute;bottom:72px;left:0;right:0;text-align:center;font:500 12px/1 Inter,system-ui,sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:var(--brass);opacity:0}
+#splash.play .tap{animation:fade .7s 3s both,breathe 2.4s 3.7s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.45}}
+#splash.out .lockup{transition:transform .35s ease-in,opacity .35s ease-in;transform:scale(.94);opacity:0}
+#hapw{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+#splash .lockup .wm{font-size:27px;margin-top:26px}
+@keyframes grow{0%{clip-path:inset(100% 0 0 0);opacity:.2}60%{opacity:1}100%{clip-path:inset(0);opacity:1}}
+@keyframes thump{0%{transform:scale(1)}20%{transform:scale(1.07) translateX(-1.5px)}40%{transform:scale(1.03) translateX(1.5px)}60%{transform:scale(1.05) translateX(-1px)}100%{transform:scale(1)}}
+@keyframes glow{0%{opacity:0;transform:scale(.5)}30%{opacity:.5}100%{opacity:.14;transform:scale(1)}}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* login */
+#login{padding:50px 28px 34px;justify-content:space-between;align-items:center;cursor:pointer}
+#login .top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+#login p{font-family:var(--serif);font-size:23px;font-weight:500;text-align:center;line-height:1.25;color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border-radius:16px;font-weight:600;font-size:16px;background:var(--cta);color:var(--cta-text);transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn svg{height:18px;fill:currentColor}
+#login .acts{width:100%;display:flex;flex-direction:column;gap:11px}
+#login small,.fine{display:block;text-align:center;font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+.themebtn{position:absolute;top:58px;right:20px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;z-index:5}
+.themebtn svg{width:18px;fill:none;stroke:var(--text);stroke-width:1.7}
+
+/* app chrome */
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 18px 12px}
+.top-bar .mark{width:24px;color:var(--brass)}
+.top-bar h1{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:.02em}
+.wallet-chip{display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:14px;font-variant-numeric:lining-nums tabular-nums}
+.wallet-chip svg{width:15px;fill:none;stroke:var(--brass);stroke-width:1.8}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:88px;padding:10px 14px 28px;display:none;justify-content:space-around;align-items:center;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);z-index:20}
+.phone.app .tabs{display:flex}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+.tabs svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{color:var(--text)}
+.tabs button{position:relative;transition:transform .12s,color .2s}.tabs button:before{content:"";position:absolute;inset:-6px 4px;border-radius:14px;background:var(--text);opacity:0;transition:opacity .2s}.tabs button.press{animation:tabpress .32s ease-out}.tabs button.press:before{animation:tabflash .4s ease-out}.tabs button:active{transform:scale(.88)}.tabs button.on svg{stroke-width:2.1}
+@keyframes tabpress{0%{transform:scale(.86)}60%{transform:scale(1.08)}100%{transform:none}}@keyframes tabflash{0%{opacity:.16}100%{opacity:0}}
+.tabs .plus{flex:none;width:52px;height:52px;border-radius:50%;background:var(--cta);color:var(--cta-text);justify-content:center;margin:0 4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--cypress);color:var(--ivory)}
+.av.b{background:var(--brass)}.av.p{background:var(--parchment);color:var(--charcoal);box-shadow:inset 0 0 0 1px rgba(36,36,31,.18)}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.t{font-weight:600;font-size:15px}.s{font-size:13px;color:var(--muted);margin-top:1px}
+h2{font-family:var(--serif);font-size:22px;font-weight:600;margin:20px 2px 10px}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--parchment);margin-right:6px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* home */
+.stories{display:flex;gap:14px;overflow-x:auto;padding:2px 18px 16px;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.story{flex:none;width:66px;text-align:center;font-size:11.5px;color:var(--muted)}
+.story .ring{width:66px;height:66px;border-radius:50%;padding:3px;border:2px solid var(--brass);margin-bottom:6px}
+.story .ring.off{border-color:var(--line)}
+.story .av{width:100%;height:100%;font-size:17px}
+.feature{background:var(--feature);color:var(--feature-text);border:0;cursor:pointer}
+.feature .s{color:rgba(245,240,227,.7)}
+.vs{display:flex;align-items:center;justify-content:space-between;margin:14px 0 4px}
+.vs .side-p{display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;font-weight:600;font-size:14px}
+.vs .av{width:52px;height:52px;font-size:16px;box-shadow:0 0 0 2px rgba(245,240,227,.25)}
+.vs .mid{text-align:center}
+.vs .mid b{display:block;font-family:var(--serif);font-size:38px;font-weight:700;line-height:1}
+.vs .mid span{font-size:12px;opacity:.72;letter-spacing:.08em}
+.pillbtn{display:block;width:100%;margin-top:14px;height:46px;border-radius:14px;background:var(--ivory);color:var(--charcoal);font-weight:600;font-size:15px}
+.post{padding:0;overflow:hidden}
+.post .head{padding:14px 16px}
+.post .art{display:block;width:100%;aspect-ratio:16/10}
+.post .stats{display:flex;border-bottom:1px solid var(--line)}
+.post .stats div{flex:1;padding:12px 16px;font-size:12px;color:var(--muted)}
+.post .stats div+div{border-left:1px solid var(--line)}
+.post .stats b{display:block;font-family:var(--serif);font-size:27px;font-weight:700;color:var(--text);line-height:1.1}
+.post p{padding:12px 16px 4px;font-size:14.5px;line-height:1.45}
+.post .acts{display:flex;gap:22px;padding:10px 16px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+.post .acts button{display:flex;align-items:center;gap:6px}
+.post .acts svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.post .acts .liked{color:var(--text)}.post .acts .liked svg{fill:var(--brass);stroke:var(--brass)}
+
+/* live */
+.holes{display:grid;grid-template-columns:54px repeat(5,1fr);font-size:13px;text-align:center;margin-top:14px;border-top:1px solid rgba(245,240,227,.18)}
+.holes>*{padding:7px 0}
+.holes .h{font-size:11px;opacity:.65}
+.holes .n{text-align:left;font-weight:600}
+.holes .now{background:rgba(245,240,227,.14);border-radius:8px}
+.holes .w{font-weight:700}
+.pot .bar{height:8px;border-radius:9px;background:var(--surface2);overflow:hidden;margin:12px 0 8px;display:flex}
+.pot .bar i{display:block;height:100%;background:var(--brass);transition:width .6s}
+.pot .bar i+i{background:var(--soft);opacity:.55}
+.pot .amt{font-family:var(--serif);font-size:40px;font-weight:700;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.pot .legend{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 12px}
+.opts button,.chips button{padding:12px 4px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);font-weight:600;font-size:14px;transition:.15s}
+.opts button small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);margin-top:2px}
+.opts button.on,.chips button.on{background:var(--cta);color:var(--cta-text);border-color:transparent}
+.opts button.on small{color:inherit;opacity:.7}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.chips button{padding:10px 0;border-radius:99px}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.chat{font-size:14px;line-height:1.45}
+.chat div{padding:7px 0;border-bottom:1px solid var(--line);animation:fade .4s}
+.chat div:last-child{border:0}
+.chat b{font-weight:600;margin-right:6px}
+.win{position:absolute;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px;background:var(--feature);color:var(--feature-text)}
+.win.on{display:flex;animation:in .4s}
+.win .mark{width:44px;color:var(--parchment);margin-bottom:26px}
+.win .big{font-family:var(--serif);font-size:92px;font-weight:700;line-height:1;font-variant-numeric:lining-nums tabular-nums;animation:thump .5s .2s}
+.win h3{font-family:var(--serif);font-size:27px;font-weight:600;margin:14px 0 6px}
+.win p{font-size:14.5px;opacity:.75;margin-bottom:34px}
+.win .btn{background:var(--ivory);color:var(--charcoal)}
+.win .btn.ghost{background:transparent;color:var(--ivory);border-color:rgba(245,240,227,.3);margin-top:10px}
+
+/* club + account */
+.rank{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.rank:last-child{border:0}
+.rank i{font-style:normal;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--brass);width:26px}
+.rank span{margin-left:auto;font-variant-numeric:lining-nums tabular-nums;font-weight:600;font-size:14px}
+.bubble{max-width:78%;padding:10px 14px;border-radius:18px;background:var(--surface2);font-size:14.5px;margin-top:8px}
+.bubble.me{margin-left:auto;background:var(--cta);color:var(--cta-text)}
+.bubble b{display:block;font-size:11.5px;opacity:.65;font-weight:600}
+.profile{text-align:center;padding-top:6px}
+.profile .av{width:84px;height:84px;font-size:27px;margin:0 auto 12px;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--brass)}
+.profile h1{font-family:var(--serif);font-size:30px;font-weight:600}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 6px}
+.trio div{font-size:11.5px;color:var(--muted)}.trio div+div{border-left:1px solid var(--line)}
+.trio b{display:block;font-family:var(--serif);font-size:30px;font-weight:700;color:var(--text);line-height:1.1}
+.bal{font-family:var(--serif);font-size:52px;font-weight:700;line-height:1.05;font-variant-numeric:lining-nums tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.two .btn{height:46px;font-size:15px;border-radius:14px}
+.feature .btn{background:var(--ivory);color:var(--charcoal)}
+.feature .btn.ghost{background:transparent;color:var(--ivory);border-color:rgba(245,240,227,.3)}
+.tx{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.tx:last-child{border:0}.tx b{font-variant-numeric:lining-nums tabular-nums}
+.tx small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.link-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.link-row:last-child{border:0}.link-row span{color:var(--muted);font-size:13px}
+
+/* create sheet */
+.sheet{position:absolute;inset:0;z-index:35;display:none;background:rgba(0,0,0,.5);align-items:flex-end}
+.sheet.on{display:flex}
+.sheet .panel{width:100%;background:var(--bg);border-radius:30px 30px 0 0;padding:12px 20px 34px;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.sheet .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.sheet h2{margin-top:0}
+.fmt{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.fmt button{padding:9px 15px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:600}
+.fmt button.on{background:var(--cta);color:var(--cta-text);border-color:transparent}
+
+/* type: Archivo */
+h1,h2,h3,.amt,.bal,.big,.vs .mid b,.trio b,.post .stats b,.rank i{font-stretch:112%;letter-spacing:-.01em}
+.lockup .wm{font-stretch:125%;font-weight:600;font-size:19px;letter-spacing:.3em}.lockup .wm span{margin-right:-.3em}
+.lockup .sub{font-stretch:125%;font-weight:500;font-size:9.5px;letter-spacing:.5em;margin-right:-.5em;margin-top:9px}
+.lockup.sm .wm{font-size:15px}.lockup.sm .sub{font-size:8px}
+#splash .lockup .wm{font-size:20px}
+#login p{font-size:18px;font-weight:500;line-height:1.4}
+.top-bar h1{font-size:21px;font-weight:700}h2{font-size:17px;font-weight:700}
+.vs .mid b{font-size:30px;font-weight:800}.pot .amt{font-size:34px;font-weight:800}.bal{font-size:42px;font-weight:800}
+.win .big{font-size:76px;font-weight:800}.win h3{font-size:21px;font-weight:700}
+.profile h1{font-size:24px;font-weight:700}.trio b{font-size:24px;font-weight:800}.post .stats b{font-size:21px;font-weight:800}
+.rank i{font-size:14px;font-weight:800}
+/* sub screens */
+.back{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.back svg,.chev{width:18px;fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.top-bar .sp{width:40px}
+#live .top-bar,#match .top-bar{position:relative}#live .top-bar h1,#match .top-bar h1{position:absolute;left:50%;transform:translateX(-50%)}
+.back.float{position:absolute;top:58px;left:20px;z-index:5}
+.pager{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;z-index:45;background:color-mix(in srgb,var(--bg) 78%,transparent);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.pager svg{width:20px;fill:none;stroke:var(--text);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pager.prev{left:-72px}.pager.next{right:-72px}.pager:active{transform:scale(.92)}
+.phone-wrap{position:relative}
+@media (max-width:560px){.pager{position:fixed;width:34px;height:56px;margin-top:-28px;z-index:200;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0}.pager.prev{left:0}.pager.next{right:0}.pager svg{width:26px;stroke-width:2.6;filter:drop-shadow(0 0 2px var(--bg)) drop-shadow(0 0 4px var(--bg))}.back.float{display:none}.top-bar .back{visibility:hidden}}
+.segs{display:flex;gap:6px;padding:4px;border-radius:99px;background:var(--surface);border:1px solid var(--line);margin-bottom:14px}
+.segs button{flex:1;padding:9px 0;border-radius:99px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.segs button.on{background:var(--cta);color:var(--cta-text)}
+.mini{padding:8px 14px;border-radius:99px;border:1px solid var(--line);font-size:13px;font-weight:600;white-space:nowrap}
+.mini.on,.mini.solid{background:var(--cta);color:var(--cta-text);border-color:transparent}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.actions .btn{height:48px;font-size:14.5px;border-radius:14px}
+.sc{width:100%;border-collapse:collapse;font-size:12.5px;text-align:center;font-variant-numeric:lining-nums tabular-nums}
+.sc td,.sc th{padding:8px 0;border-bottom:1px solid var(--line);font-weight:500}
+.sc th{font-size:11px;color:var(--muted);font-weight:600}.sc td:first-child,.sc th:first-child{text-align:left;font-weight:600;width:52px}
+.sc tr:last-child td{border:0}.sc .w{font-weight:800}.sc .tot{font-weight:800}.sc .cur{background:var(--surface2)}
+.h2h{display:flex;align-items:center;justify-content:space-between;text-align:center}
+.h2h b{font-family:var(--serif);font-stretch:112%;font-size:30px;font-weight:800}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pick button{padding:12px 6px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);font-weight:600;font-size:14px}
+.pick button.on{background:var(--cta);color:var(--cta-text);border-color:transparent}
+.stack{display:flex}.stack .av{width:30px;height:30px;font-size:10.5px;margin-left:-8px;box-shadow:0 0 0 2px var(--feature)}.stack .av:first-child{margin:0}
+/* lock screen + join */
+#invite{padding:0 14px;align-items:center;cursor:pointer;background:linear-gradient(180deg,var(--cypress),var(--charcoal));color:var(--ivory)}
+#invite .date{margin-top:92px;font-size:17px;font-weight:500;opacity:.85}
+#invite .clock{font-family:var(--serif);font-stretch:100%;font-size:92px;font-weight:700;line-height:1;margin-bottom:auto}
+.note{width:100%;display:flex;gap:12px;padding:14px;border-radius:22px;background:rgba(245,240,227,.16);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);margin-bottom:12px;text-align:left;animation:drop .6s .3s cubic-bezier(.2,.9,.3,1.2) both}
+.note.two{animation-delay:.9s;margin-bottom:14px}
+.hint{margin-bottom:104px;padding:0 26px;text-align:center;font-size:12.5px;line-height:1.45;color:rgba(245,240,227,.72)}
+.toast{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);width:max-content;max-width:310px;padding:10px 16px;border-radius:18px;background:var(--text);color:var(--bg);font-size:13px;font-weight:600;line-height:1.35;text-align:center;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.on{opacity:1}
+.banner{display:none;position:absolute;top:14px;left:10px;right:10px;width:auto;margin:0;z-index:50;cursor:pointer;background:var(--surface2);color:var(--text);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.35);animation-delay:0s}
+.banner.on{display:flex}.banner .s{color:var(--muted)}
+@keyframes drop{from{opacity:0;transform:translateY(-24px) scale(.96)}to{opacity:1;transform:none}}
+.note .ico{flex:none;width:42px;height:42px;border-radius:11px;background:var(--charcoal);display:grid;place-items:center}
+.note .ico .mark{width:20px;color:var(--parchment)}
+.note .t{font-size:14.5px}.note .s{color:rgba(245,240,227,.78);font-size:14px;line-height:1.35}
+.note time{margin-left:auto;font-size:12px;opacity:.6}
+#join{padding:50px 22px 34px;justify-content:space-between}
+#join .mark{width:30px;color:var(--brass);margin:10px auto 0}
+#join h1{font-family:var(--serif);font-stretch:112%;font-size:27px;font-weight:800;line-height:1.15;margin:22px 0 6px}
+#join .acts{display:flex;flex-direction:column;gap:11px}
+@media (max-width:560px){#invite .date{margin-top:64px}#join{padding-top:calc(env(safe-area-inset-top) + 14px)}}
+.side nav a{padding:9px 14px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--text);text-decoration:none;font-weight:600}
+
+/* setup, courses, games, follow, events, history */
+.setup{padding:50px 22px 34px;justify-content:space-between}
+.setup h1{font-family:var(--serif);font-stretch:112%;font-size:26px;font-weight:800;line-height:1.15;margin:20px 0 18px}
+.setup .acts{display:flex;flex-direction:column;gap:11px}
+.prog{display:flex;gap:6px;margin-top:14px}.prog i{flex:1;height:4px;border-radius:9px;background:var(--line)}.prog i.on{background:var(--brass)}
+.photo{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;border:1.5px dashed var(--brass);margin:4px auto 8px}
+.photo svg{width:30px;fill:none;stroke:var(--brass);stroke-width:1.6;stroke-linejoin:round}
+.field{display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);margin-top:10px;font-size:15px;font-weight:600}
+.field small{display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-bottom:1px}
+.field .chev{opacity:.5}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay button{height:64px;border-radius:16px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px}
+.pay button.on{background:var(--cta);color:var(--cta-text);border-color:transparent}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.game{padding:18px 8px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-align:center;font-weight:700;font-size:15.5px;font-family:var(--serif);font-stretch:108%}
+.game small{display:block;font-family:var(--sans);font-weight:500;font-size:12px;color:var(--muted);margin-top:4px}
+.find{display:flex;gap:8px;margin-bottom:14px}
+.find div{flex:1;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:14.5px}
+.find .btn{width:auto;height:auto;padding:0 20px;font-size:15px;border-radius:14px}
+.stat2{display:grid;grid-template-columns:1fr 1.7fr;gap:10px;margin-bottom:14px;text-align:center}
+.stat2 .card{margin:0;font-size:12px;color:var(--muted)}
+.stat2 b{display:block;font-family:var(--serif);font-stretch:112%;font-size:22px;font-weight:800;color:var(--text);margin-top:4px;font-variant-numeric:lining-nums tabular-nums}
+.toggle{width:46px;height:28px;border-radius:99px;background:var(--cypress);position:relative;flex:none}.toggle:after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:var(--ivory)}
+.card[data-go],.link-row[data-go],.game{cursor:pointer}
+@media (max-width:560px){.setup{padding-top:calc(env(safe-area-inset-top) + 14px)}}
+
+/* pass 4: feed, shared pot, score entry, points mode */
+.ring{position:relative}.ring .tag{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);background:var(--cta);color:var(--cta-text);font:700 8.5px var(--sans);letter-spacing:.08em;padding:2px 6px;border-radius:6px}
+.step{display:flex;align-items:center;gap:10px;flex:none}
+.step button{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:28px;line-height:1}
+.step b{font-family:var(--serif);font-stretch:112%;font-size:40px;font-weight:800;width:44px;text-align:center;font-variant-numeric:lining-nums tabular-nums}
+.freeonly{display:none!important}
+html[data-mode=free] .freeonly{display:block!important}
+html[data-mode=free] .cashonly{display:none!important}
+.note2{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.bm button{padding:7px 0 8px;line-height:1.2}.bm button small{display:block;font-size:10.5px;font-weight:500;opacity:.78;margin-top:1px}
+#match .vs .mid b{white-space:nowrap;font-size:26px}
+.bhc{font-size:12px;color:var(--muted);text-align:center;margin:-6px 0 12px}
+.mk3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}
+.mk3 div{padding:10px 4px;border-radius:14px;background:var(--surface2);font-size:11.5px;color:var(--muted)}
+.mk3 b{display:block;font-size:16px;font-weight:700;color:var(--text);font-variant-numeric:lining-nums tabular-nums;margin:2px 0 1px}
+.cbet{margin-top:8px;padding:10px 14px 2px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+.cbet>.s{font-size:11.5px;font-weight:600}.cbet .rank{padding:9px 0}.cbet .rank span{white-space:nowrap}
+.gnote{font-size:13px;color:var(--muted);text-align:center;padding:12px 14px;border-radius:14px;border:1px dashed var(--line);margin:14px 0 10px}
+.opts{grid-template-columns:1fr 1fr}.bm{margin:12px 0 4px}.bstyle{margin-bottom:12px}
+.rank[data-go]{cursor:pointer}.rank .chev{margin-left:auto;opacity:.5}
+.vid{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#3D4839}.vid img{width:100%;height:100%;object-fit:cover;display:block}.vid span{position:absolute;top:10px;left:10px;background:var(--cta);color:var(--cta-text);font:700 10px var(--sans);letter-spacing:.08em;padding:3px 8px;border-radius:6px}
+.rank .t .s{font-weight:500}.rank .mini{margin-left:auto}
+#setup1 .photo{width:72px;height:72px}#setup1 h1{margin:14px 0 10px}#setup1 .grid2 .field{min-width:0}
+.lnk{display:block;width:100%;text-align:center;margin-top:12px;font-size:13px;color:var(--muted);text-decoration:underline;cursor:pointer}
+
+@media (max-width:820px){.stage{gap:0;padding:0}.side{display:none}}
+@media (max-width:560px){
+  .phone-wrap,.phone{width:100vw;height:100dvh;transform:none!important}
+  .phone{border-radius:0;box-shadow:none}
+  .status{display:none}.screen{padding-top:calc(env(safe-area-inset-top) + 10px)}
+  #splash{padding:0}.themebtn,.back.float{top:calc(env(safe-area-inset-top) + 16px)}
+}
+
+/* fan view: watch only */
+.fanonly{display:none}
+[data-role=fan] .fanonly{display:block}
+[data-role=fan] button.fanonly{display:inline-flex!important}
+[data-role=fan] .wallet-chip[data-go=account],[data-role=fan] #betCard,[data-role=fan] #betCard2,[data-role=fan] .memberonly,[data-role=fan] [data-take],[data-role=fan] #modeSeg,[data-role=fan] .cashonly,[data-role=fan] .freeonly.feature{display:none!important}
+details.games>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+details.games>summary::-webkit-details-marker{display:none}
+details.games>summary:after{content:'Show';font-size:13px;color:var(--muted);font-weight:600}
+details.games[open]>summary:after{content:'Hide'}
+details.games[open]>summary{margin-bottom:4px}
+#games .scroll{display:flex;flex-direction:column}
+#games .grid2{flex:1;grid-auto-rows:1fr;min-height:min-content}
+#games .game{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px}
+
+.side{gap:28px}
+.tour{width:100%;text-align:center;padding:16px 14px;border:1px solid var(--line);border-radius:18px}
+.tstep{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tcap{font-size:15px;font-weight:600;margin:6px 0 12px;line-height:1.35;min-height:2.7em}
+.tgo{font-size:13px;font-weight:600;padding:9px 16px;border-radius:99px;background:var(--cta);color:var(--cta-text)}
+#jump,#mjump{display:flex;flex-direction:column;gap:14px;width:100%}
+.grp .gl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 7px 2px;text-align:left}
+.grp .gb{display:flex;flex-wrap:wrap;gap:6px}
+.side nav .grp button,#mjump .grp button{padding:8px 13px;border:1px solid var(--line);border-radius:99px;font-size:13px;font-weight:500;color:var(--muted)}
+.side nav .grp button.on,#mjump .grp button.on{background:var(--cta);color:var(--cta-text);border-color:transparent;font-weight:500}
+.mswitch{margin-bottom:12px}.mswitch button{flex:1;padding:9px 0;border-radius:99px;font-size:13px;font-weight:600;color:var(--muted)}.mswitch button.on{background:var(--cta);color:var(--cta-text)}
+.bmore{display:block;width:100%;margin-top:10px;font-size:13px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.tabs .plus{flex:1;width:auto;height:auto;margin:-15px 0 0;border-radius:0;background:none;color:var(--muted);gap:3px}.tabs .plus svg{width:38px;height:38px;padding:9px;border-radius:50%;background:var(--cta);stroke:var(--cta-text);stroke-width:2}.tabs .plus:after{content:"PLAY"}
+#home .wallet-chip[data-go=account],#follow .wallet-chip[data-go=account]{display:none}
+.mchip,.msheet{display:none}
+@media (max-width:820px){
+ .mchip{display:flex;align-items:center;gap:8px;position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:50%;transform:translateX(-50%);z-index:210;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:600;color:var(--text);background:color-mix(in srgb,var(--bg) 82%,transparent);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+ .mchip svg{width:15px;fill:none;stroke:var(--text);stroke-width:2.2;stroke-linecap:round}
+ .msheet{position:fixed;left:0;right:0;bottom:0;max-height:82dvh;overflow:auto;z-index:220;background:var(--bg);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 16px calc(env(safe-area-inset-bottom) + 20px);box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+ .msheet.on{display:block}.msheet .mcap{font-size:15px;font-weight:600;margin-bottom:16px}.msheet .tgo{margin-top:18px;width:100%}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="mark" viewBox="0 0 1750 2159"><g transform="translate(0,2159) scale(.1,-.1)"><path d="M8281 21499 c-89 -17 -174 -89 -223 -188 l-22 -46 1 -2035 c1 -1119 -2 -2219 -6 -2445 l-7 -410 -23 -53 c-60 -133 -225 -187 -370 -119 -80 37 -143 114 -222 271 -39 77 -96 175 -125 217 -29 42 -79 123 -110 180 -31 57 -95 164 -141 237 -47 73 -109 184 -138 247 -30 63 -76 147 -103 187 -26 40 -64 100 -82 133 -19 33 -61 105 -94 160 -32 55 -88 161 -124 235 -35 74 -85 171 -111 215 -27 44 -64 109 -84 145 -20 36 -56 90 -81 120 -25 30 -66 95 -90 145 -24 50 -73 136 -109 191 -36 55 -88 146 -115 201 -28 55 -84 150 -124 211 -40 61 -109 176 -153 257 -44 80 -123 219 -176 308 -171 290 -205 350 -264 464 -69 135 -105 179 -176 218 l-54 30 -80 -1 c-105 0 -155 -22 -383 -162 -97 -60 -206 -124 -242 -142 -105 -53 -267 -159 -296 -193 -15 -18 -38 -56 -52 -86 l-25 -54 6 -67 c8 -97 53 -203 134 -317 39 -54 94 -143 124 -198 29 -55 88 -157 131 -227 42 -70 96 -164 119 -210 23 -45 73 -129 112 -187 40 -59 101 -162 137 -231 37 -69 104 -186 150 -260 46 -74 104 -180 128 -235 53 -124 102 -213 208 -382 46 -73 110 -181 142 -240 33 -60 96 -171 142 -248 45 -77 113 -192 150 -255 36 -63 88 -151 114 -195 117 -196 190 -323 206 -360 10 -22 61 -107 114 -190 53 -82 144 -247 203 -365 l106 -215 5 -71 4 -70 -20 -40 c-43 -84 -143 -151 -237 -161 -90 -9 -200 34 -386 153 -37 23 -124 71 -195 106 -71 35 -184 98 -251 141 -67 42 -155 93 -195 113 -40 20 -91 49 -113 64 -71 49 -276 170 -349 207 -39 19 -111 61 -161 93 -49 32 -139 86 -200 120 -60 35 -121 71 -135 81 -42 28 -404 236 -480 274 -39 19 -94 50 -123 68 -28 19 -106 62 -172 97 -66 35 -146 81 -177 102 -32 21 -150 90 -264 154 -114 63 -221 125 -238 138 -55 41 -203 126 -278 160 -41 19 -117 63 -170 99 -53 36 -131 84 -175 105 -43 22 -116 63 -163 91 -46 29 -109 59 -140 68 l-55 16 -68 -11 c-79 -12 -128 -40 -180 -104 -39 -48 -182 -280 -227 -367 -15 -31 -72 -128 -125 -216 -106 -177 -131 -242 -120 -313 20 -132 95 -211 312 -329 79 -43 179 -100 221 -127 42 -27 169 -102 282 -166 113 -64 295 -172 405 -239 110 -67 277 -163 370 -213 94 -51 217 -119 275 -153 58 -35 129 -75 159 -90 80 -40 341 -192 454 -264 54 -34 119 -71 144 -82 25 -11 82 -43 127 -72 44 -30 110 -67 146 -84 36 -16 136 -71 223 -121 443 -258 725 -416 866 -487 170 -84 302 -190 347 -276 26 -51 31 -168 9 -227 -68 -180 -169 -227 -474 -224 -85 1 -190 6 -235 13 -83 11 -1146 13 -1606 3 -124 -3 -238 -5 -255 -6 -16 0 -457 2 -980 5 -522 3 -1047 2 -1166 -2 l-215 -8 -57 -26 c-79 -36 -125 -73 -149 -121 l-21 -41 -7 -215 c-4 -121 -2 -334 5 -485 l11 -270 18 -34 c31 -58 110 -127 168 -148 l53 -18 1420 4 c781 3 1528 5 1660 4 132 0 1148 -1 2257 -1 1388 -1 2038 -5 2085 -12 124 -20 211 -88 255 -199 l21 -56 1 -370 0 -370 -18 -70 c-49 -198 -161 -312 -346 -351 l-73 -15 -1896 2 c-2171 1 -2690 2 -2798 3 -281 1 -757 -8 -803 -16 -30 -5 -145 -13 -255 -17 -205 -9 -326 -23 -545 -66 -69 -14 -163 -32 -209 -41 -96 -17 -416 -130 -506 -177 -81 -43 -239 -200 -293 -292 -57 -96 -77 -160 -109 -343 l-27 -157 0 -1155 0 -1155 17 -68 c34 -136 161 -359 263 -461 119 -119 334 -249 544 -329 454 -172 579 -205 1062 -282 120 -19 257 -46 305 -60 48 -14 147 -32 218 -41 72 -8 177 -23 235 -34 58 -11 157 -24 220 -30 63 -6 133 -15 155 -20 22 -5 99 -14 170 -20 72 -5 180 -14 240 -20 107 -9 142 -14 370 -45 61 -8 164 -19 230 -25 66 -5 192 -18 280 -29 88 -11 234 -25 325 -31 91 -6 215 -17 275 -25 168 -21 215 -25 420 -35 232 -11 609 -38 650 -45 31 -6 138 -13 585 -40 241 -14 471 -38 493 -52 4 -2 97 -9 206 -13 300 -13 416 -52 501 -165 85 -112 88 -147 89 -820 0 -291 3 -588 7 -660 7 -166 -7 -359 -31 -405 -25 -49 -74 -89 -125 -103 -36 -10 -425 -12 -1905 -9 -1023 2 -2022 4 -2220 3 -991 -3 -1133 -2 -1198 8 -182 30 -340 149 -381 286 -14 48 -26 273 -30 540 l-1 110 -23 38 c-13 20 -44 49 -69 63 l-45 27 -856 -2 c-568 -1 -870 -5 -897 -12 -54 -15 -104 -54 -124 -98 l-16 -36 3 -495 c2 -272 7 -625 12 -785 l8 -290 34 -106 c48 -146 96 -227 196 -331 95 -98 150 -138 267 -190 121 -54 451 -167 520 -177 540 -84 1124 -118 1985 -115 721 3 1550 3 3070 0 l1475 -3 47 -15 c110 -37 217 -131 266 -235 l27 -58 1 -400 c1 -220 5 -520 9 -668 l7 -267 22 -43 c16 -31 33 -48 71 -67 l50 -25 275 -5 c151 -3 313 -3 360 1 47 4 185 5 307 2 l221 -6 54 26 c56 28 92 70 108 128 13 43 12 265 0 434 -6 72 -10 331 -11 576 l0 446 17 42 c20 51 82 105 143 125 l46 16 650 1 c460 1 675 -2 734 -10 46 -7 91 -9 100 -6 9 4 527 9 1151 11 1667 5 2142 10 2270 22 63 7 206 16 318 21 112 6 278 19 370 30 92 11 216 24 276 30 75 7 139 21 210 45 55 19 143 46 195 61 179 50 458 161 524 209 177 127 241 197 338 369 153 271 166 412 163 1797 l-1 965 -22 145 c-37 245 -117 409 -262 545 -79 74 -329 214 -457 257 -97 32 -512 136 -668 167 -55 11 -150 31 -210 45 -142 32 -272 52 -469 71 -88 9 -230 27 -315 40 -134 21 -397 51 -752 85 -54 5 -160 18 -235 29 -199 28 -227 30 -493 41 -131 5 -281 17 -332 25 -51 8 -138 15 -193 16 -55 0 -140 5 -190 10 -49 5 -259 17 -465 28 -206 11 -411 25 -455 30 -44 6 -143 15 -220 20 -77 6 -228 19 -335 30 -279 28 -436 42 -590 52 -564 35 -589 40 -709 120 -86 58 -130 117 -159 214 l-15 50 -3 645 c-3 655 3 840 29 902 22 52 77 109 127 132 l45 21 1020 1 c778 0 2796 1 3065 1 19 0 112 4 205 8 495 22 804 -66 901 -257 44 -87 53 -148 52 -343 -2 -261 20 -334 112 -373 l35 -15 855 -3 c1026 -3 1013 -5 1070 97 l25 44 0 595 c-1 747 -10 854 -88 1045 -50 124 -70 156 -148 240 -135 144 -273 227 -490 294 -68 22 -167 55 -219 74 -52 19 -126 40 -165 46 -38 6 -125 20 -193 31 -68 11 -187 24 -265 30 -78 6 -203 17 -277 25 -326 34 -487 38 -1695 40 -665 2 -1352 2 -1525 2 -173 -1 -727 -1 -1231 -2 l-916 0 -77 39 c-143 73 -227 179 -260 327 -18 83 -30 617 -16 748 20 191 96 277 269 306 76 13 245 13 4716 14 490 0 1108 1 1375 2 1605 6 1445 0 1536 62 36 23 57 48 79 91 l30 60 0 455 0 456 -21 46 c-27 59 -78 115 -124 139 -72 37 -144 41 -723 42 -309 0 -724 1 -922 1 -198 1 -832 0 -1410 0 -577 -1 -1228 -1 -1445 0 l-395 3 -49 18 c-103 39 -188 181 -190 316 l-1 65 28 57 c39 80 82 112 322 248 116 65 248 142 295 173 47 30 178 103 292 162 114 58 238 129 275 156 37 27 122 77 188 111 66 33 235 129 375 213 140 84 321 189 403 234 81 45 216 123 300 174 83 51 195 112 247 137 192 90 408 205 513 272 59 38 173 105 254 149 80 44 193 112 251 151 58 39 157 95 220 124 275 130 402 258 402 407 l0 57 -58 113 c-32 61 -83 150 -114 197 -30 47 -87 144 -125 215 -132 244 -148 270 -196 318 -121 123 -257 122 -455 -2 -43 -27 -112 -66 -151 -86 -40 -20 -114 -64 -165 -99 -50 -34 -163 -100 -251 -146 -88 -46 -187 -105 -220 -131 -33 -25 -85 -59 -115 -74 -68 -34 -264 -145 -345 -194 -33 -20 -73 -43 -90 -50 -41 -18 -361 -198 -410 -231 -22 -15 -78 -47 -125 -70 -47 -23 -116 -64 -155 -90 -38 -26 -149 -90 -245 -142 -96 -52 -207 -116 -247 -141 -39 -25 -100 -60 -135 -78 -113 -56 -312 -172 -373 -217 -33 -24 -105 -67 -160 -94 -55 -28 -131 -72 -170 -98 -38 -26 -99 -62 -135 -80 -78 -39 -243 -133 -362 -206 -161 -99 -285 -137 -382 -117 -134 28 -228 155 -212 288 6 57 143 334 233 474 31 47 69 117 84 155 16 37 57 111 92 165 74 111 174 286 242 421 26 52 78 140 115 195 37 55 82 129 100 164 17 35 68 123 112 195 203 331 353 601 412 741 17 38 61 117 100 175 77 116 211 348 330 570 43 80 113 199 156 265 42 66 94 152 115 190 21 39 53 93 70 120 170 266 246 424 253 522 8 118 -17 161 -154 266 -237 181 -205 160 -364 236 -47 23 -137 73 -200 111 -173 105 -276 124 -393 72 -74 -34 -168 -165 -258 -360 -21 -46 -59 -112 -84 -147 -24 -35 -90 -148 -146 -251 -55 -103 -122 -219 -148 -258 -27 -39 -72 -114 -101 -166 -29 -52 -67 -115 -85 -140 -18 -25 -55 -85 -82 -135 -73 -134 -160 -281 -202 -344 -21 -31 -52 -83 -71 -116 -18 -33 -63 -109 -100 -170 -102 -168 -208 -360 -231 -418 -11 -29 -42 -86 -68 -127 -27 -41 -77 -129 -111 -195 -35 -66 -81 -146 -102 -178 -21 -31 -68 -116 -104 -187 -35 -72 -111 -206 -167 -298 -57 -92 -118 -196 -135 -231 -17 -35 -54 -100 -82 -145 -29 -44 -81 -130 -116 -191 -106 -179 -165 -225 -287 -225 -144 0 -237 67 -279 202 l-23 73 0 630 c1 347 2 711 4 810 1 99 0 747 -3 1440 -3 777 -1 1321 5 1420 l10 159 -17 136 c-25 212 -67 292 -177 341 l-52 24 -440 1 c-242 1 -460 -2 -484 -7z m-4471 -12359 c459 0 1463 2 2230 4 l1395 4 138 -14 c199 -20 232 -31 314 -107 55 -51 87 -105 108 -182 l16 -60 -1 -663 c0 -423 -4 -681 -11 -712 -14 -66 -57 -122 -116 -151 l-48 -24 -140 0 c-129 0 -294 11 -805 52 -107 8 -278 19 -380 23 -217 9 -480 25 -745 46 -280 21 -620 40 -1200 64 -472 21 -780 42 -1010 70 -44 6 -192 14 -330 20 -649 25 -965 124 -1061 333 l-29 62 -5 335 c-10 584 13 677 189 785 135 81 379 130 591 119 36 -2 441 -4 900 -4z m6095 -3730 c50 -6 185 -15 300 -20 116 -5 284 -14 375 -19 279 -18 516 -31 730 -41 113 -6 257 -17 320 -26 112 -15 224 -22 685 -43 121 -6 308 -15 415 -20 107 -6 276 -13 375 -16 99 -4 242 -13 319 -21 76 -8 179 -14 230 -14 50 0 147 -7 216 -15 69 -8 168 -15 221 -15 131 0 468 -27 555 -45 128 -25 309 -104 365 -159 95 -92 120 -319 101 -901 l-9 -290 -22 -56 c-37 -98 -143 -196 -254 -235 -23 -9 -105 -24 -182 -34 l-140 -19 -880 -2 c-484 -2 -907 -3 -940 -2 -33 0 -690 3 -1460 6 -1020 3 -1413 8 -1450 16 -114 27 -235 130 -273 234 -41 109 -44 161 -41 647 2 256 2 566 0 690 l-4 225 17 40 c55 129 167 164 431 135z"/></g></symbol></svg>
+
+<div class="stage">
+  <aside class="side">
+    <div class="lockup">
+      <svg class="mark"><use href="#mark"/></svg>
+      <div class="wm"><i></i><span>SHADE TREE</span><i></i></div>
+      <div class="sub">GOLF CLUB</div>
+    </div>
+    <div class="seg" id="themeSeg"><button data-t="dark">Dark</button><button data-t="light">Light</button></div>
+    <div class="tour" id="tour"><div class="tstep" id="tStep"></div><div class="tcap" id="tCap"></div><button class="tgo" id="tGo">Take the tour from the start</button></div><nav id="jump"><div class="grp"><div class="gl">Getting in</div><div class="gb"><button data-go="splash">Open and sign up</button><button data-go="setup1">Profile</button><button data-go="invite">A friend sends a round</button></div></div><div class="grp"><div class="gl">Home</div><div class="gb"><button data-go="home">Feed</button><button data-go="follow">Live</button></div></div><div class="grp"><div class="gl">Play</div><div class="gb"><button data-go="live">Match</button><button data-go="courses">Start a round</button><button data-go="score">Keep score</button></div></div><div class="grp"><div class="gl">Club</div><div class="gb"><button data-go="club">Clubhouse</button><button data-go="chat">Group chat</button><button data-go="group">A group</button><button data-go="rankings">Rankings</button><button data-go="events">Events</button><button data-go="sports">Sports</button></div></div><div class="grp"><div class="gl">Account</div><div class="gb"><button data-go="account">Account</button><button data-go="history">History</button></div></div></nav>
+  </aside>
+
+  <div class="phone-wrap"><div class="phone" id="phone">
+    <div class="status"><span>9:41</span><svg viewBox="0 0 60 12"><rect x="0" y="6" width="3" height="6" rx="1"/><rect x="5" y="4" width="3" height="8" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="36" y="1" width="22" height="10" rx="3"/></svg></div>
+
+    <section class="screen" id="splash">
+      <div class="glow"></div>
+      <div class="lockup">
+        <svg class="mark"><use href="#mark"/></svg>
+        <div class="wm"><i></i><span>SHADE TREE</span><i></i></div>
+        <div class="sub">GOLF CLUB</div>
+      </div>
+      <div class="tap">Tap to open</div>
+    </section>
+
+    <section class="screen" id="login">
+      <button class="back float" data-go="splash" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="themebtn" data-toggle aria-label="Dark or light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+      <div class="top">
+        <div class="lockup">
+          <svg class="mark"><use href="#mark"/></svg>
+          <div class="wm"><i></i><span>SHADE TREE</span><i></i></div>
+          <div class="sub">GOLF CLUB</div>
+        </div>
+        <p>Your game. Your club.<br>Every hole, live.</p>
+      </div>
+      <div class="acts">
+        <button class="btn" data-enter><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.800-.9-3-.800c-1.500 0-3 .9-3.800 2.300-1.600 2.800-.4 7 1.200 9.300.800 1.100 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7c1.200 0 2-1.100 2.800-2.200.900-1.300 1.200-2.500 1.300-2.600-.100 0-2.500-1-2.500-3.900zM14.100 5.800c.600-.800 1.100-1.900 1-3-.9 0-2.100.6-2.800 1.400-.6.7-1.100 1.800-1 2.900 1.100.1 2.100-.5 2.800-1.300z"/></svg>Continue with Apple</button>
+        <button class="btn ghost" data-enter>Continue with phone</button>
+        <button class="btn ghost" data-go="setup1">Create an account</button>
+        <button class="lnk" data-fan style="margin-top:2px">Not a member? Watch as a fan</button>
+        <small>Sample screens. Paid play only where permitted, 21+.</small>
+      </div>
+    </section>
+
+    <section class="screen" id="home">
+      <div class="top-bar">
+        <svg class="mark"><use href="#mark"/></svg>
+        <div class="row" style="gap:8px"><button class="wallet-chip" data-go="chat" aria-label="Group chats"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H9l-5 4z"/></svg>3</button><button class="wallet-chip" data-go="account"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2"/></svg><span data-bal>$240.00</span></button></div>
+      </div>
+      <div class="stories">
+        <div class="story" data-go="live"><div class="ring"><div class="av">DL</div><span class="tag">LIVE</span></div>David</div>
+        <div class="story" data-go="follow"><div class="ring"><div class="av p">PA</div><span class="tag">LIVE</span></div>Patrick</div>
+        <div class="story" data-go="live"><div class="ring"><div class="av b">BU</div></div>Butch</div>
+        <div class="story" data-tip="Meta is not on the course right now."><div class="ring off"><div class="av">MT</div></div>Meta</div>
+        <div class="story" data-tip="Jamil is not on the course right now."><div class="ring off"><div class="av b">JM</div></div>Jamil</div>
+        <div class="story" data-tip="Lisa tees off at 3:00 PM."><div class="ring off"><div class="av p">LS</div></div>Lisa</div>
+      </div>
+      <div class="scroll">
+        <div class="card post">
+          <div class="head row"><div class="av b">BU</div><div class="grow"><div class="t">Butch + 3 friends</div><div class="s">Sample Golf Course · 2h</div></div></div>
+          <svg class="art" data-go="live" role="img" aria-label="Live round, hole 13" style="aspect-ratio:352/290;cursor:pointer" viewBox="0 0 352 290" font-family="Inter,-apple-system,system-ui,sans-serif"><rect width="352" height="290" fill="#3D4839"/><image href="../live-round.jpg" x="0" y="-50" width="352" height="352" preserveAspectRatio="xMidYMid slice"/><rect x="14" y="14" width="62" height="26" rx="13" fill="#24241F" fill-opacity=".88"/><circle cx="28" cy="27" r="3.5" fill="#E7DFC2" style="animation:pulse 1.4s infinite"/><text x="37" y="31" font-size="10.5" font-weight="700" letter-spacing="1" fill="#F5F0E3">LIVE</text><rect x="246" y="14" width="92" height="26" rx="13" fill="#24241F" fill-opacity=".88"/><text x="292" y="31" text-anchor="middle" font-size="11" font-weight="600" fill="#F5F0E3">38 watching</text><rect y="244" width="352" height="46" fill="#24241F" fill-opacity=".92"/><text x="16" y="272" font-size="13" font-weight="700" fill="#F5F0E3">Hole 13 · Par 4</text><text x="336" y="272" text-anchor="end" font-size="12" font-weight="500" fill="#F5F0E3" fill-opacity=".7">412 yds</text></svg>
+          <div class="acts">
+            <button data-like><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg><span>24</span></button>
+            <button data-go="club"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H9l-5 4z"/></svg>Discuss</button>
+            <button data-open="send"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>Share</button>
+          </div>
+          <p><b>Butch</b> Strong finish on the back nine. 82 and four skins.</p>
+          <p><b>Alex</b> Four skins? Drinks are on you at the turn.</p>
+          <div class="s" style="padding:0 16px 14px;cursor:pointer" data-go="club">View all 6 comments</div>
+        </div>
+
+        <div class="card row" data-go="match"><div class="grow"><div class="t">Up next: Nate vs. Lisa</div><div class="s">Today 3:00 PM · bet the front 9, back 9 or overall until tee off</div></div><button class="mini solid memberonly">Bet</button><button class="mini fanonly" style="display:none">Watch</button></div>
+
+        <div class="card post" data-go="live">
+          <div class="head row"><div class="av">DL</div><div class="grow"><div class="t"><span class="live-dot"></span>David and Butch are live</div><div class="s">Featured weekly match · Hole 13 · 38 watching</div></div></div>
+          <div class="stats"><div><b>1 UP</b>David</div><div><b>12</b>Holes played</div><div><b data-m="$240|240 pts">$240</b>In bets</div></div>
+          <div class="acts"><button><svg viewBox="0 0 24 24"><path d="M4 6h16v10H9l-5 4z"/></svg>Watch live</button><button class="memberonly"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Bet this match</button></div>
+        </div>
+
+        <div class="card post">
+          <div class="head row"><div class="av p">PA</div><div class="grow"><div class="t">Patrick won 3 skins</div><div class="s">Posted from his round · Sample Links · 5h</div></div></div>
+          <div class="stats"><div><b>79</b>Final score</div><div><b>3</b>Skins</div><div><b data-m="+$45|+45 pts">+$45</b>Settled</div></div>
+          <p><b>Patrick</b> Who wants it Saturday?</p>
+          <div class="acts">
+            <button data-like><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg><span>11</span></button>
+            <button data-go="club"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H9l-5 4z"/></svg>Discuss</button>
+            <button data-go="courses"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Challenge</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="live">
+      <div class="top-bar"><button class="back" data-go="follow" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Match</h1><button class="wallet-chip" data-go="account"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.500h2"/></svg><span data-bal>$240.00</span></button></div>
+      <div class="scroll"><div class="segs mswitch"><button data-go="live">Live now</button><button data-go="match">Later today</button></div>
+        <div class="card feature" style="cursor:default">
+          <div class="t"><span class="live-dot"></span>Hole 13 · Par 4 · <span id="watch">38</span> watching</div>
+          <div class="s" style="color:inherit;opacity:.7">Shade Tree featured match of the week</div>
+          <div class="vs">
+            <div class="side-p"><div class="av b">DL</div>David</div>
+            <div class="mid"><b id="standing">1 UP</b><span id="thru">THROUGH 12</span></div>
+            <div class="side-p"><div class="av p">BU</div>Butch</div>
+          </div>
+          <div class="holes">
+            <div class="h n">Hole</div><div class="h">10</div><div class="h">11</div><div class="h">12</div><div class="h now">13</div><div class="h">14</div>
+            <div class="n">David</div><div>4</div><div class="w">3</div><div>5</div><div class="now" id="d13">·</div><div></div>
+            <div class="n">Butch</div><div>4</div><div>4</div><div class="w">4</div><div class="now" id="b13">·</div><div></div>
+          </div>
+        </div>
+
+        <div class="card fanonly" style="cursor:default"><div class="t">You are watching as a fan</div><div class="s" style="margin:2px 0 10px">Members bet. Fans follow the match, the chat and the stream.</div><button class="btn ghost" data-go="account">Become a member</button></div>
+        <div class="card" id="betCard">
+          <div data-b="live"></div>
+          <div class="note2 cashonly">Proposed feature, shown for illustration. Members bet each other, no house, no odds. No bets on a single hole. Subject to legal and partner approval.</div>
+          <div class="note2 freeonly">Paid play is not open in your state yet, so bets here are points.</div>
+        </div>
+
+        <div class="card">
+          <div class="t" style="margin-bottom:4px">Match chat</div>
+          <div class="chat" id="mchat">
+            <div><b>Meta</b>Butch is in the trees again</div>
+            <div><b>Lisa</b>David by 2 when it's over</div>
+          </div>
+        </div>
+
+        <div class="card pot">
+          <div class="row"><div class="grow"><div class="s">Matched bets</div><div class="amt" id="pot">$240</div></div><div class="s" id="members">6 matched · 3 waiting</div></div>
+          <div class="mk3" id="potMk"></div>
+        </div>
+
+        <div class="actions"><button class="btn ghost" data-go="scorecard">Open scorecard</button><button class="btn ghost" data-open="send">Send this round</button></div>
+        <div class="card row" data-open="stream" style="cursor:pointer"><div class="grow"><div class="t">Watch the stream</div><div class="s">Featured matches only</div></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+        <span class="fine">Sample match. Every player verifies the scores before any payout.</span>
+      </div>
+    </section>
+
+    <section class="screen" id="match">
+      <div class="top-bar"><button class="back" data-go="follow" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Match</h1><button class="wallet-chip" data-go="account"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2"/></svg><span data-bal>$240.00</span></button></div>
+      <div class="scroll"><div class="segs mswitch"><button data-go="live">Live now</button><button data-go="match">Later today</button></div>
+        <div class="card feature" style="cursor:default">
+          <div class="t">Registered members' game · today</div>
+          <div class="s" style="color:inherit;opacity:.7">Sample Golf Course · members were alerted when it was registered</div>
+          <div class="vs">
+            <div class="side-p"><div class="av b">NT</div>Nate</div>
+            <div class="mid"><b>3:00 PM</b><span>TEE OFF IN 42 MIN</span></div>
+            <div class="side-p"><div class="av p">LS</div>Lisa</div>
+          </div>
+        </div>
+        <div class="card row" style="cursor:default"><div class="grow"><div class="t">Bets lock at tee off</div><div class="s" id="cnt2">5 waiting · 3 matched</div></div><button class="mini" data-sendto="Alert set">Alert me</button></div>
+        <div class="card fanonly" style="cursor:default"><div class="t">You are watching as a fan</div><div class="s" style="margin:2px 0 10px">Members bet. Fans follow the match, the chat and the stream.</div><button class="btn ghost" data-go="account">Become a member</button></div>
+        <div class="card" id="betCard2">
+          <div data-b="pre"></div>
+          <div class="note2 cashonly">Proposed feature, shown for illustration. Members bet each other, no house, no odds. Once the match starts, the board closes. Subject to legal and partner approval.</div>
+          <div class="note2 freeonly">Paid play is not open in your state yet, so bets here are points.</div>
+        </div>
+        <div class="card">
+          <div class="t" style="margin-bottom:4px">Match chat</div>
+          <div class="chat" id="chat2">
+            <div><b>Burb</b>Lisa is giving up 4 shots</div>
+            <div><b>Ray</b>Nate all day</div>
+          </div>
+        </div>
+        <span class="fine">Sample match. Every player verifies the scores before any payout.</span>
+      </div>
+    </section>
+
+    <section class="screen" id="chat">
+      <div class="top-bar"><button class="back" data-go="club" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Group chat</h1><span class="sp"></span></div>
+      <div class="scroll">
+        <div class="segs" id="gTabs"><button data-chat="st" class="on">Shade Tree</button><button data-chat="ss">Saturday Skins</button><button data-chat="gw">Sunset Links</button></div>
+        <div class="s" id="gHead" style="text-align:center;margin-bottom:6px"></div>
+        <div id="gmsgs"></div>
+        <div class="find" id="gBox" style="margin:14px 0 10px"><div>Message the group</div><button class="btn" id="gSend">Send</button></div>
+        <div class="gnote" id="gGuest" hidden>You are visiting Sunset Links. Their chat is for members. You can watch their rounds, challenge them, or ask to join.</div>
+        <div class="actions" id="gActs"></div>
+        <span class="fine" id="gFine"></span>
+      </div>
+    </section>
+
+    <section class="screen" id="group">
+      <div class="top-bar"><button class="back" data-go="club" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Sunset Links</h1><span class="sp"></span></div>
+      <div class="scroll">
+        <div class="card feature" style="cursor:default;text-align:center">
+          <div class="s" style="color:inherit;opacity:.7">A club in the Shade Tree club</div>
+          <div class="bal" style="margin:8px 0 2px;font-size:29px">Sunset Links</div>
+          <div class="s" style="color:inherit;opacity:.7">Los Angeles · approved by Shade Tree</div>
+          <div class="two"><button class="btn" data-sendto="Asked to join">Ask to join</button><button class="btn ghost" data-sendto="Challenge sent">Challenge them</button></div>
+        </div>
+        <div class="card row" data-go="chat" data-chat="gw"><div class="grow"><div class="t">Group chat</div><div class="s">Members post · visitors see rounds and bets</div></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+        <h2>Their events</h2>
+        <div class="card row"><div class="grow"><div class="t">Sunset Links in Los Angeles</div><div class="s">Open to Shade Tree members</div></div><button class="mini" data-sendto="Asked">Ask to join</button></div>
+        <h2>Their rounds and pick'em</h2>
+        <div class="card row"><div class="grow"><div class="t">Saturday match, Los Angeles</div><div class="s">Bets among Sunset Links members · watch only</div></div><button class="mini" data-sendto="Watching">Watch</button></div>
+        <div class="card row"><div class="grow"><div class="t">Sunset Links pick'em</div><div class="s">Week 15 · 31 playing</div></div><button class="mini" data-sendto="Watching">Watch</button></div>
+        <span class="fine">Example group, shown for illustration.</span>
+      </div>
+    </section>
+
+    <section class="screen" id="club">
+      <div class="top-bar"><h1>The Clubhouse</h1></div>
+      <div class="scroll">
+        <div class="card" id="chats">
+          <div class="row" style="margin-bottom:4px"><div class="grow t">Group chats</div><button class="mini solid" data-go="chat">Open</button></div>
+          <div class="rank" data-go="chat" data-chat="st"><div class="av b">ST</div><div class="t">Shade Tree<div class="s">Ray: $25 on Nate, back 9.</div></div><span>3 new</span></div>
+          <div class="rank" data-go="chat" data-chat="ss"><div class="av">SS</div><div class="t">Saturday Skins<div class="s">Jamil: I'm the fourth.</div></div><span>1 new</span></div>
+          <div class="rank" data-go="group"><div class="av p">SL</div><div class="t">Sunset Links<div class="s">Los Angeles · ask to join</div></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+        </div>
+        <div class="card" id="clubRank">
+          <div class="row" style="margin-bottom:4px"><div class="grow t">Rankings</div><button class="mini" data-go="rankings">See all</button></div>
+          <div class="rank"><i>01</i><div class="av b">DL</div><div class="t">David</div><span>12–6–1</span></div>
+          <div class="rank"><i>02</i><div class="av p">BU</div><div class="t">Butch</div><span>10–7–0</span></div>
+          <div class="rank"><i>03</i><div class="av">MT</div><div class="t">Meta</div><span>9–7–1</span></div>
+        </div>
+        <h2>Clubs in the club</h2>
+        <div class="card">
+          <div class="rank"><div class="av b">ST</div><div class="t">Shade Tree<div class="s">Founding club · Atlanta</div></div><span>Member</span></div>
+          <div class="rank" data-go="group"><div class="av p">SL</div><div class="t">Sunset Links<div class="s">Los Angeles · chat, events, pick'em</div></div><button class="mini" data-go="group">View</button></div>
+          <div class="rank"><div class="av">SG</div><div class="t">Social Golf Association<div class="s">Washington, DC</div></div><button class="mini" data-sendto="Sent">Challenge</button></div>
+          <div class="link-row" style="border:0;padding-bottom:0;cursor:pointer" data-open="newgroup">Start a group<span>Shade Tree approves each one</span></div>
+        </div>
+        <h2>Find a game</h2>
+        <div class="card row"><div class="grow"><div class="t">Saturday · 8:10 AM</div><div class="s">Sample Golf Course · Skins · 2 spots open</div></div><button class="wallet-chip" data-sheet data-game="Skins">Join</button></div>
+        <div class="card row"><div class="grow"><div class="t">Sunday · 1:30 PM</div><div class="s">Sample Golf Course · Dogfight · 5 spots open</div></div><button class="wallet-chip" data-sheet data-game="Dogfight">Join</button></div>
+        <div class="card row"><div class="grow"><div class="t">Events</div><div class="s">Member-Guest, Jan 9 · join by code or link</div></div><button class="wallet-chip" data-go="events">View</button></div>
+        <div class="card row"><div class="grow"><div class="t">Weekly pick'em</div><div class="s">Butch leads with 10 correct</div></div><button class="wallet-chip" data-go="sports">View</button></div>
+        <span class="fine">Example groups, shown for illustration.</span>
+      </div>
+    </section>
+
+    <section class="screen" id="account">
+      <div class="top-bar"><h1>Account</h1><button class="themebtn" style="position:static" data-toggle aria-label="Dark or light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg></button></div>
+      <div class="scroll">
+        <div class="profile">
+          <div class="av b">DL</div>
+          <h1>David Leeks</h1>
+          <div class="s" id="roleSub">Shade Tree Golf Club · Member</div>
+          <div class="trio"><div><b>11.1</b>Handicap</div><div><b>89</b>Average score</div><div><b>25%</b>Attested rounds</div></div>
+        </div>
+        <div class="segs" data-radio id="modeSeg" style="margin-top:14px"><button data-setmode="cash" class="on">Play for money</button><button data-setmode="free">Play for points</button></div>
+        <div class="card feature freeonly" style="cursor:default">
+          <div class="s">Season points</div>
+          <div class="bal" data-bal>1,240 pts</div>
+          <div class="s">Points count toward club rankings. No money changes hands.</div>
+        </div>
+        <div class="card feature cashonly" style="cursor:default">
+          <div class="s">Available balance</div>
+          <div class="bal" data-bal>$240.00</div>
+          <div class="s" id="pending">Pending results · $0.00</div>
+          <div class="two"><button class="btn">Deposit</button><button class="btn ghost">Withdraw</button></div>
+        </div>
+        <div class="card cashonly" id="txs">
+          <div class="tx"><div>Skins, Saturday<small>Settled</small></div><b>+$60.00</b></div>
+          <div class="tx"><div>Nassau vs. Patrick<small>Settled</small></div><b>−$20.00</b></div>
+          <div class="tx"><div>Deposit<small>Completed</small></div><b>+$200.00</b></div>
+        </div>
+        <div class="card">
+          <div class="link-row" data-go="history">Game history<span>19 matches</span></div>
+          <div class="link-row">Home club<span>Shade Tree Golf Club</span></div>
+          <div class="link-row" id="memberRow">Membership<span id="roleRow">Member</span></div>
+          <div class="link-row" data-go="setup1">Edit profile<span>Photo, age, city, tees</span></div>
+          <div class="link-row" data-open="ask">How you settle up<span id="payRow">Add</span></div>
+          <div class="link-row" data-go="invite">Push notifications<span>See how they look</span></div>
+          <div class="link-row" data-open="askh">GHIN handicap<span id="ghinRow">Connect</span></div>
+          <div class="link-row" data-go="rankings">Money by opponent<span>See who is up</span></div>
+          <div class="link-row">Limits and controls<span>Set</span></div>
+        </div>
+        <span class="fine">Sample data. Wallet and payouts need partner and regulatory approval.</span>
+      </div>
+    </section>
+
+    <section class="screen" id="invite">
+      <div class="date">Saturday, December 19</div>
+      <div class="clock">9:41</div>
+      <div class="note"><div class="ico"><svg class="mark"><use href="#mark"/></svg></div><div class="grow"><div class="row"><div class="t">Butch sent you a live round</div><time>now</time></div><div class="s">David vs. Butch, hole 13, David 1 UP. Tap to join in.</div></div></div>
+      <div class="note two"><div class="ico"><svg class="mark"><use href="#mark"/></svg></div><div class="grow"><div class="row"><div class="t">Nate vs. Lisa tees off at 3:00</div><time>now</time></div><div class="s">Bets are open on the front nine, back nine and overall. They lock at tee off.</div></div></div>
+      <div class="hint">How notifications show up on a locked phone. Tap one to open the round.</div>
+    </section>
+
+    <section class="screen" id="join">
+      <button class="back float" data-go="invite" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div>
+        <svg class="mark"><use href="#mark"/></svg>
+        <h1>Butch sent you a round.</h1>
+        <div class="s" style="margin-bottom:18px">Live now at Sample Golf Course</div>
+        <div class="card feature" style="cursor:default">
+          <div class="t"><span class="live-dot"></span>Hole 13 · Par 4</div>
+          <div class="vs"><div class="side-p"><div class="av b">DL</div>David</div><div class="mid"><b>1 UP</b><span>THROUGH 12</span></div><div class="side-p"><div class="av p">BU</div>Butch</div></div>
+          <div class="row" style="margin-top:14px"><div class="stack"><div class="av b">BU</div><div class="av p">NT</div><div class="av">JM</div><div class="av b">LS</div></div><div class="s grow" data-m="38 watching · $240 in bets|38 watching · 240 pts in bets">38 watching · $240 in bets</div></div>
+        </div>
+      </div>
+      <div class="acts">
+        <button class="btn" id="joinIn">Join in</button>
+        <button class="btn ghost" data-go="live">Just watch</button>
+        <span class="fine">Fans watch in any browser, no download. Members can bet.</span>
+      </div>
+    </section>
+
+    <section class="screen" id="scorecard">
+      <div class="top-bar"><button class="back" data-go="live" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Scorecard</h1><span class="sp"></span></div>
+      <div class="scroll">
+        <div class="card feature" style="cursor:default"><div class="t"><span class="live-dot"></span>Sample Golf Course · Blue tees</div><div class="s" style="color:inherit;opacity:.7">4 players · one shared scorecard</div><div class="vs"><div class="side-p"><div class="av b">DL</div>David</div><div class="mid"><b>1 UP</b><span>THROUGH 12</span></div><div class="side-p"><div class="av p">BU</div>Butch</div></div></div>
+        <div class="card"><div class="t" style="margin-bottom:6px">Front nine</div><table class="sc" id="sc1"></table></div>
+        <div class="card"><div class="t" style="margin-bottom:6px">Back nine</div><table class="sc" id="sc2"></table></div>
+        <div class="actions"><button class="btn ghost" data-open="send">Send this round</button><button class="btn" data-go="recap">Finish round</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="recap">
+      <div class="top-bar"><button class="back" data-go="scorecard" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Round recap</h1><span class="sp"></span></div>
+      <div class="scroll">
+        <div class="card feature" style="cursor:default;text-align:center">
+          <div class="s" id="recapN">Final · 4 games on one scorecard</div>
+          <div class="bal" id="recapHead" style="margin:8px 0 2px;font-size:29px;white-space:nowrap">David wins 2 &amp; 1</div>
+          <div class="s">Sample Golf Course · 4h 05m</div>
+        </div>
+        <div class="card"><div class="trio" style="margin:0;text-align:center;grid-template-columns:repeat(4,1fr)"><div><b>84</b>David</div><div><b>87</b>Butch</div><div><b>91</b>Nate</div><div><b>85</b>Jamil</div></div><div class="s" style="text-align:center;margin-top:8px">5 skins to David</div></div>
+        <div class="card">
+          <div class="t" id="vHead">Verify the scores</div>
+          <div class="s" id="vSub" style="margin-bottom:4px">All four players confirm before anything pays out.</div>
+          <div class="rank"><div class="av b">DL</div><div class="t">David</div><span id="vYou">Waiting on you</span></div>
+          <div class="rank"><div class="av p">BU</div><div class="t">Butch</div><span id="vBu">Waiting</span></div>
+          <div class="rank"><div class="av">NT</div><div class="t">Nate</div><span id="vHk">Waiting</span></div>
+          <div class="rank"><div class="av b">JM</div><div class="t">Jamil</div><span id="vJm">Waiting</span></div>
+          <button class="btn" id="verify" style="margin-top:12px">Confirm these scores</button>
+          <div class="link-row" style="border:0;padding-bottom:0;cursor:pointer" data-open="dispute">Something wrong?<span>Dispute a score</span></div>
+        </div>
+        <div class="card">
+          <div class="t" id="paidHead" style="margin-bottom:4px">Pays out when verified</div>
+          <div id="recapGames"></div>
+        </div>
+        <div class="actions"><button class="btn ghost" data-go="home">Post to feed</button><button class="btn" data-open="send">Share scorecard</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="rankings">
+      <div class="top-bar"><button class="back" data-go="club" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Rankings</h1><span class="sp"></span></div>
+      <div class="scroll">
+        <div class="segs" data-radio><button class="on">Friends</button><button>Local</button><button>Platform</button></div>
+        <div class="card">
+          <div class="rank"><i>01</i><div class="av b">DL</div><div class="t">David</div><span>12–6–1</span></div>
+          <div class="rank"><i>02</i><div class="av p">BU</div><div class="t">Butch</div><span>10–7–0</span></div>
+          <div class="rank"><i>03</i><div class="av">MT</div><div class="t">Meta</div><span>9–7–1</span></div>
+          <div class="rank"><i>04</i><div class="av b">JM</div><div class="t">Jamil</div><span>8–8–0</span></div>
+          <div class="rank"><i>05</i><div class="av p">LS</div><div class="t">Lisa</div><span>7–9–1</span></div>
+          <div class="rank"><i>06</i><div class="av">PA</div><div class="t">Patrick</div><span>5–10–0</span></div>
+        </div>
+        <h2>Head to head</h2>
+        <div class="card h2h"><div class="side-p"><div class="av b" style="margin:0 auto 6px">DL</div><div class="t">David</div></div><div><b>7–4–1</b><div class="s">12 matches</div></div><div class="side-p"><div class="av p" style="margin:0 auto 6px">BU</div><div class="t">Butch</div></div></div>
+        <h2>Money by opponent</h2>
+        <div class="card">
+          <div class="rank"><div class="av p">BU</div><div class="t">Butch<div class="s">12 matches</div></div><span data-m="You are up $85|You are up 85 pts">You are up $85</span></div>
+          <div class="rank"><div class="av">NT</div><div class="t">Nate<div class="s">7 matches</div></div><span data-m="You are down $40|You are down 40 pts">You are down $40</span></div>
+          <div class="rank"><div class="av b">JM</div><div class="t">Jamil<div class="s">5 matches</div></div><span data-m="You are up $20|You are up 20 pts">You are up $20</span></div>
+          <div class="rank"><div class="av p">LS</div><div class="t">Lisa<div class="s">2 matches</div></div><span>Even</span></div>
+        </div>
+        <h2>Find an opponent</h2>
+        <div class="card row"><div class="av">KW</div><div class="grow"><div class="t">Kevin · 10.8</div><div class="s">4 miles away · Match play</div></div><button class="mini" data-sendto="Sent">Challenge</button></div>
+        <div class="card row"><div class="av b">AJ</div><div class="grow"><div class="t">AJ · 12.0</div><div class="s">7 miles away · Skins, Nassau</div></div><button class="mini" data-sendto="Sent">Challenge</button></div>
+        <span class="fine">Rankings use attested results only.</span>
+      </div>
+    </section>
+
+    <section class="screen" id="sports">
+      <div class="top-bar"><button class="back" data-go="club" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Sports Club</h1><span class="sp"></span></div>
+      <div class="scroll">
+        <div class="segs" data-radio><button class="on">Club pools</button><button>My pools</button></div>
+        <div class="card">
+          <div class="row"><div class="grow"><div class="t">Weekly pick'em</div><div class="s">Week 15 · 3 of 3 left to pick</div></div></div>
+          <div class="pick" data-radio><button>Atlanta</button><button>New Orleans</button></div>
+          <div class="pick" data-radio><button>Dallas</button><button>Philadelphia</button></div>
+          <div class="pick" data-radio><button>Kansas City</button><button>Buffalo</button></div>
+        </div>
+        <div class="card">
+          <div class="row" style="margin-bottom:4px"><div class="grow t">Club pool</div><div class="s">Season</div></div>
+          <div class="rank"><i>01</i><div class="av p">BU</div><div class="t">Butch</div><span>10 correct</span></div>
+          <div class="rank"><i>02</i><div class="av b">DL</div><div class="t">David</div><span>9 correct</span></div>
+          <div class="rank"><i>03</i><div class="av">PA</div><div class="t">Patrick</div><span>8 correct</span></div>
+        </div>
+        <div class="card post">
+          <div class="head row"><div class="av p">BU</div><div class="grow"><div class="t">Butch</div><div class="s">Public record 8–5</div></div><button class="mini" data-sendto="Following">Follow</button></div>
+          <p style="padding-top:0">Taking the home team this week. Their line is healthy again.</p>
+          <div class="acts"><button data-like><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.600 12 20 12 20z"/></svg><span>17</span></button><button data-go="club"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H9l-5 4z"/></svg>Discuss</button><button data-open="send"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>Share</button></div>
+        </div>
+        <div class="card row"><div class="grow"><div class="t">Golden Eagles pick'em</div><div class="s">Another group's pool · watch only</div></div><button class="mini" data-sendto="Watching">Watch</button></div>
+        <div class="card row"><div class="grow"><div class="t">Start your own pick'em</div><div class="s">Invite friends from your groups</div></div><button class="mini" data-sendto="Created">Create</button></div>
+        <span class="fine">Free to play. Shared picks do not guarantee outcomes.</span>
+      </div>
+    </section>
+
+    <section class="screen setup" id="setup1">
+      <button class="back float" data-go="account" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div><h1>Your profile.</h1>
+        <button class="photo" aria-label="Add a photo"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+        <div class="s" style="text-align:center;margin-bottom:8px">Add a photo</div>
+        <div class="field"><div class="grow"><small>Name</small>David Leeks</div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><div class="grid2"><div class="field"><div class="grow"><small>Age</small>Add age</div></div><div class="field"><div class="grow"><small>City</small>Atlanta, GA</div></div></div><div class="field" data-open="askh"><div class="grow"><small>GHIN number</small>Add number, fills in your handicap</div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><div class="field"><div class="grow"><small>Tees</small>Blue</div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><div class="field"><div class="grow"><small>Home club</small>Shade Tree Golf Club</div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+        <button class="lnk" data-open="askh">No handicap yet? Get one through Shade Tree</button>
+      </div>
+      <div class="acts"><button class="btn" id="saveProfile">Save</button></div>
+    </section>
+
+    <section class="screen" id="courses">
+      <div class="top-bar"><button class="back" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Pick a course</h1><span class="sp"></span></div>
+      <div class="scroll">
+        <div class="segs" data-radio><button class="on">Nearby</button><button>Search all</button></div>
+        <div class="card row" data-go="games"><div class="grow"><div class="t">Sample Golf Course</div><div class="s">2.1 miles · Par 72 · Blue, White, Gold</div></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+        <div class="card row" data-go="games"><div class="grow"><div class="t">Sample Country Club</div><div class="s">4.8 miles · Par 71 · Members and guests</div></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+        <div class="card row" data-go="games"><div class="grow"><div class="t">Sample Links</div><div class="s">7.5 miles · Par 70 · Public</div></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+        <span class="fine">Your location is used only while the app is open.</span>
+      </div>
+    </section>
+
+    <section class="screen" id="games">
+      <div class="top-bar"><button class="back" data-go="courses" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Pick a game</h1><span class="sp"></span></div>
+      <div class="scroll"><div class="grid2"><div class="game" data-sheet>Play Golf<small>1 to 5 players</small></div><div class="game" data-sheet>Dogfight<small>Any size group</small></div><div class="game" data-sheet>Skins<small>Up to 5 players</small></div><div class="game" data-sheet>Nassau<small>2 to 4 players</small></div><div class="game" data-sheet>Wolf<small>4 to 5 players</small></div><div class="game" data-sheet>Banker<small>3 or more players</small></div><div class="game" data-sheet>Match Play<small>2 players</small></div><div class="game" data-sheet>Round Robin<small>4 players</small></div><div class="game" data-sheet>2 Man Low Ball<small>4 players</small></div><div class="game" data-sheet>2 Man Scramble<small>4 or 6 players</small></div></div></div>
+    </section>
+
+    <section class="screen" id="follow">
+      <div class="top-bar"><h1>Live</h1><button class="wallet-chip" data-go="account"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2"/></svg><span data-bal>$240.00</span></button></div>
+      <div class="scroll">
+        <div class="segs" id="fTabs"><button data-f="now" class="on">Live now</button><button data-f="next">Upcoming</button><button data-f="mine">My games</button></div>
+        <div data-fp="now">
+          <h2 style="margin-top:4px">Featured match</h2>
+          <div class="card feature" data-go="live"><div class="row"><div class="grow"><div class="t"><span class="live-dot"></span>David vs. Butch</div><div class="s">Shade Tree weekly match · Hole 13 · 38 watching</div></div><div class="t" data-m="$240 in bets|240 pts">$240 in bets</div></div><button class="pillbtn">Watch and bet</button></div>
+          <h2>Members' games</h2>
+          <div class="card"><div class="row"><div class="grow"><div class="t"><span class="live-dot" style="background:var(--brass)"></span>Patrick's Wolf game</div><div class="s">Patrick, Burb, TJ, Ray · Hole 6 · bets locked at the start</div></div></div><button class="btn ghost" style="margin-top:14px;height:46px" data-tip="Watch only. Bets on a members' game lock when it starts.">Watch</button></div>
+          <div class="note2" style="margin:0 0 16px">Live betting is open on featured Shade Tree matches only. A members' game locks its bets when it starts.</div>
+        </div>
+        <div data-fp="next" hidden>
+          <h2 style="margin-top:4px">Open for bets</h2>
+          <div class="card"><div class="row"><div class="grow"><div class="t">Nate vs. Lisa</div><div class="s">Today · 3:00 PM · front 9, back 9 or overall</div></div><div class="t" id="openN">5 open</div></div><button class="btn ghost" style="margin-top:14px;height:46px" data-go="match">See the bets</button></div>
+          <div class="card"><div class="row"><div class="grow"><div class="t">Nate vs. Jamil</div><div class="s">Saturday · 9:00 AM · featured match</div></div></div><button class="btn ghost" style="margin-top:14px;height:46px" data-sendto="Reminder set">Remind me</button></div>
+          <div class="note2" style="margin:0 0 16px">Bets on an upcoming match lock at tee off.</div>
+        </div>
+        <div data-fp="mine" hidden>
+          <h2 style="margin-top:4px">On the course</h2>
+          <div class="card"><div class="row"><div class="grow"><div class="t"><span class="live-dot" style="background:var(--brass)"></span>David vs. Butch</div><div class="s">Hole 13 · 4 games on one scorecard</div></div></div><button class="btn ghost" style="margin-top:14px;height:46px" data-go="score">Keep score</button></div>
+          <h2>Coming up</h2>
+          <div class="card"><div class="row"><div class="grow"><div class="t">Saturday Skins</div><div class="s" id="regSub">Saturday · 8:10 AM · not open to bets yet</div></div></div><button class="btn ghost" style="margin-top:14px;height:46px" id="regBtn">Register it for bets</button></div>
+          <div class="note2" style="margin:0 0 16px">To take bets on your own game, register it at least 30 minutes before you tee off. Members get an alert, and bets lock when you start.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="events">
+      <div class="top-bar"><button class="back" data-go="club" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Events</h1><span class="sp"></span></div>
+      <div class="scroll">
+        <div class="find"><div>Enter invite code or link</div><button class="btn">Find</button></div>
+        <div class="segs" data-radio><button class="on">All</button><button>Upcoming</button><button>Today</button></div>
+        <div class="card row"><div class="grow"><div class="t">Shade Tree Member-Guest</div><div class="s">Sat, Jan 9 · Sample Golf Course · 24 of 40 spots</div></div><button class="mini" data-sendto="Joined">Join</button></div>
+        <div class="card row"><div class="grow"><div class="t">Sunset Links in Los Angeles</div><div class="s">Hosted by Sunset Links · open to Shade Tree members</div></div><button class="mini" data-sendto="Asked">Ask to join</button></div>
+        <div class="card row"><div class="grow"><div class="t">Saturday Dogfight</div><div class="s">Every Saturday · 8:10 AM · 12 in</div></div><button class="mini" data-sendto="Joined">Join</button></div>
+        <div class="card row"><div class="grow"><div class="t">Club Championship Qualifier</div><div class="s">Sat, Feb 6 · Stroke play · Attested rounds only</div></div><button class="mini" data-sendto="Joined">Join</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="history">
+      <div class="top-bar"><button class="back" data-go="account" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>History</h1><span class="sp"></span></div>
+      <div class="scroll">
+        <div class="segs" data-radio><button class="on">Games</button><button>Tournaments</button><button>Events</button></div>
+        <div class="stat2"><div class="card">Matches<b>19</b></div><div class="card">Winnings and losses<b>+$410 · −$165</b></div></div>
+        <div class="segs" data-radio><button class="on">All time</button><button>This year</button><button>Last year</button></div>
+        <div class="card">
+          <div class="tx"><div>Match play vs. Butch<small>Sample Golf Course · Won 2 &amp; 1</small></div><b>+$25.00</b></div>
+          <div class="tx"><div>Skins, Saturday<small>Sample Golf Course · 4 skins</small></div><b>+$60.00</b></div>
+          <div class="tx"><div>Nassau vs. Patrick<small>Sample Links · Lost the back</small></div><b>−$20.00</b></div>
+          <div class="tx"><div>Wolf, 5 players<small>Sample Country Club · 2nd</small></div><b>+$15.00</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="score">
+      <div class="top-bar"><button class="back" data-go="follow" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Keep score</h1><span class="sp"></span></div>
+      <div class="scroll">
+        <div class="card feature" style="cursor:default"><div class="row"><div class="grow"><div class="t"><span class="live-dot"></span>Hole <span id="shole">13</span> · Par 4</div><div class="s">412 yards · Blue tees · 38 watching</div></div><div class="t" id="scoreLead">David 1 UP</div></div></div>
+        <div class="card"><div class="row"><div class="av b">DL</div><div class="grow"><div class="t">David</div><div class="s">You</div></div><div class="step"><button data-step="-1" aria-label="One less">−</button><b>4</b><button data-step="1" aria-label="One more">+</button></div></div></div>
+        <div class="card"><div class="row"><div class="av p">BU</div><div class="grow"><div class="t">Butch</div><div class="s">11.8 handicap</div></div><div class="step"><button data-step="-1" aria-label="One less">−</button><b>4</b><button data-step="1" aria-label="One more">+</button></div></div></div>
+        <div class="card"><div class="row"><div class="av">NT</div><div class="grow"><div class="t">Nate</div><div class="s">14.2 handicap</div></div><div class="step"><button data-step="-1" aria-label="One less">−</button><b>4</b><button data-step="1" aria-label="One more">+</button></div></div></div>
+        <div class="card"><div class="row"><div class="av b">JM</div><div class="grow"><div class="t">Jamil</div><div class="s">9.6 handicap</div></div><div class="step"><button data-step="-1" aria-label="One less">−</button><b>4</b><button data-step="1" aria-label="One more">+</button></div></div></div>
+        <button class="btn" id="saveHole">Save hole 13</button>
+        <div class="note2" id="saved" style="margin-bottom:12px">Enter each score once. It counts in every game.</div>
+        <details class="card games" id="scoreGames"><summary><span class="t" id="scoreGamesN">4 games in this round</span></summary><div id="scoreGamesList"></div></details>
+        <div class="actions"><button class="btn ghost" data-go="live">See the live view</button><button class="btn ghost" data-open="askh">Post round</button></div>
+      </div>
+    </section>
+
+    <div class="win" id="win">
+      <svg class="mark"><use href="#mark"/></svg>
+      <div class="big" id="winAmt">+$100</div>
+      <h3 id="winHead">David wins 2 &amp; 1.</h3>
+      <p id="winSub">Scores verified. In your wallet now.</p>
+      <button class="btn" data-go="account" data-closewin>See my wallet</button>
+      <button class="btn ghost" data-closewin>Back to the recap</button>
+    </div>
+
+    <div class="sheet" id="sheet"><div class="panel">
+      <div class="grab"></div>
+      <h2>Create a round</h2>
+      <div class="link-row">Course and tees<span>Sample Course · Blue</span></div>
+      <div class="link-row">Players<span id="gPlayers">David, Butch, Nate, Jamil</span></div>
+      <div class="link-row">Rules and handicaps<span>Review</span></div>
+      <div class="link-row">Tee time<span>Today · 4:15 PM</span></div>
+      <div class="link-row" id="regRow" style="cursor:pointer">Open to bets<span id="regSpan">Register 30 min ahead</span></div>
+      <div class="link-row" style="border:0">Games in this round<span>Pick one or more</span></div>
+      <div class="fmt" id="fmt"><button class="on">Skins</button><button>Nassau</button><button>Match play</button><button>Net match</button><button>Birdie pot</button><button>Dogfight</button></div>
+      <div class="link-row" style="padding-top:0">Stakes<span id="gStakes">$5 a skin</span></div>
+      <div class="link-row" style="border:0">Players confirm<span id="gConf">Waiting on players</span></div>
+      <button class="btn" id="gGo" style="margin-top:6px">Send to players to confirm</button>
+    </div></div>
+
+    <div class="sheet" id="send"><div class="panel">
+      <div class="grab"></div>
+      <h2>Send this round</h2>
+      <div class="rank"><div class="av b">ST</div><div class="t"># Shade Tree chat</div><button class="mini" data-post="st">Post</button></div>
+      <div class="rank"><div class="av">SS</div><div class="t"># Saturday Skins chat</div><button class="mini" data-post="ss">Post</button></div>
+      <div class="rank"><div class="av p">IG</div><div class="t">Instagram story</div><button class="mini" data-sendto="Shared">Share</button></div>
+      <div class="rank"><div class="av">PA</div><div class="t">Patrick</div><button class="mini" style="margin-left:auto" data-sendto="Sent">Send</button></div>
+      <div class="rank"><div class="av b">BB</div><div class="t">Burb</div><button class="mini" style="margin-left:auto" data-sendto="Sent">Send</button></div>
+      <div class="rank"><div class="av p">TJ</div><div class="t">TJ</div><button class="mini" style="margin-left:auto" data-sendto="Sent">Send</button></div>
+      <div class="rank"><div class="av">RC</div><div class="t">Ray</div><button class="mini" style="margin-left:auto" data-sendto="Sent">Send</button></div>
+      <div class="actions" style="margin:16px 0 0"><button class="btn ghost" data-sendto="Link copied">Copy link</button><button class="btn" data-closesheet>Done</button></div>
+    </div></div>
+
+    <div class="sheet" id="ask"><div class="panel">
+      <div class="grab"></div>
+      <h2>How do you settle up?</h2>
+      <div class="s" style="margin-bottom:14px">Asked once, the first time you place a bet. Your money is in before the match starts.</div>
+      <div class="pay" data-radio><button>Venmo</button><button class="on">Cash App</button><button>PayPal</button><button>Cash</button></div>
+      <div class="field"><div class="grow"><small>Cash App tag</small>$davidleeks</div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+      <div class="link-row" style="border:0;padding-bottom:0">21 or older, location checked<span>Confirmed</span></div>
+      <div class="link-row" style="border:0">Terms and limits<span>Review</span></div>
+      <button class="btn" id="askGo" style="margin-top:6px">Save and place the bet</button>
+      <button class="btn ghost" id="askFree" style="margin-top:10px">Play for points instead</button>
+    </div></div>
+
+    <div class="sheet" id="askh"><div class="panel">
+      <div class="grab"></div>
+      <h2>Your handicap</h2>
+      <div class="s" style="margin-bottom:4px">Enter your GHIN number and your handicap fills in.</div>
+      <div class="field"><div class="grow"><small>GHIN number</small>Add number</div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+      <button class="btn hnext" data-ghin style="margin-top:14px">Connect GHIN</button>
+      <button class="btn ghost hnext" data-newh style="margin-top:10px">No handicap yet? Get one here</button>
+      <button class="lnk hnext">Not now</button>
+      <span class="fine">Shade Tree sets up a handicap for members who need one. GHIN connection is subject to approval.</span>
+    </div></div>
+
+    <div class="sheet" id="stream"><div class="panel">
+      <div class="grab"></div>
+      <h2>Live stream</h2>
+      <div class="vid"><img src="../live-round.jpg" alt="David and Butch on hole 13"><span>LIVE</span></div>
+      <div class="s" style="margin:10px 0 14px">David vs. Butch, the featured match of the week. Featured matches stream here, through YouTube Live or Twitch in the full app.</div>
+      <button class="btn" data-closesheet>Back to the match</button>
+    </div></div>
+
+    <div class="sheet" id="dispute"><div class="panel">
+      <div class="grab"></div>
+      <h2>Dispute a score</h2>
+      <div class="s" style="margin-bottom:4px">Payouts wait until every player in the round agrees.</div>
+      <div class="field"><div class="grow"><small>Hole</small>Hole 11 · Par 3</div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+      <div class="grid2"><div class="field"><div class="grow"><small>Butch entered</small>David 3</div></div><div class="field"><div class="grow"><small>You say</small>David 3, Butch 5</div></div></div>
+      <button class="btn" id="dispGo" style="margin-top:14px">Send to Butch</button>
+      <span class="fine">If the players cannot agree, the club decides.</span>
+    </div></div>
+
+    <div class="sheet" id="newgroup"><div class="panel">
+      <div class="grab"></div>
+      <h2>Start a group</h2>
+      <div class="s" style="margin-bottom:4px">Shade Tree approves every group before it opens.</div>
+      <div class="field"><div class="grow"><small>Group name</small>Add a name</div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+      <div class="field"><div class="grow"><small>City</small>Atlanta, GA</div><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+      <div class="field"><div class="grow"><small>What the group gets</small>Its own chat, events and pick'em</div></div>
+      <button class="btn" data-sendto="Sent to Shade Tree for approval" style="margin-top:14px">Send for approval</button>
+    </div></div>
+
+    <div class="note banner" id="banner" data-go="live"><div class="ico"><svg class="mark"><use href="#mark"/></svg></div><div class="grow"><div class="row"><div class="t">Butch sent you a live round</div><time>now</time></div><div class="s">David vs. Butch, hole 13. Tap to watch.</div></div></div>
+    <div class="toast" id="toast"></div>
+    <div id="hapw" aria-hidden="true"><input type="checkbox" switch id="hap" tabindex="-1"><label for="hap" id="hapl"></label></div>
+    <nav class="tabs" id="tabs">
+      <button data-go="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>HOME</button>
+      <button data-go="follow"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M6.300 6.300a8 8 0 0 0 0 11.400M17.700 6.300a8 8 0 0 1 0 11.400"/></svg>LIVE</button>
+      <button class="plus" data-go="courses" aria-label="Start a round"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button data-go="club"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.200"/><circle cx="17" cy="10" r="2.400"/><path d="M3 19c.500-3.200 3-5 6-5s5.500 1.800 6 5M16 14.500c2.400 0 4.300 1.400 5 4"/></svg>CLUB</button>
+      <button data-go="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.700"/><path d="M4.500 20c.800-4 3.800-6 7.500-6s6.700 2 7.500 6"/></svg>ACCOUNT</button>
+    </nav>
+  </div>
+    <button class="mchip" id="mchip" aria-label="All screens"><span id="mStep"></span><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="msheet" id="msheet"><div class="mcap" id="mCap"></div><nav id="mjump"><div class="grp"><div class="gl">Getting in</div><div class="gb"><button data-go="splash">Open and sign up</button><button data-go="setup1">Profile</button><button data-go="invite">A friend sends a round</button></div></div><div class="grp"><div class="gl">Home</div><div class="gb"><button data-go="home">Feed</button><button data-go="follow">Live</button></div></div><div class="grp"><div class="gl">Play</div><div class="gb"><button data-go="live">Match</button><button data-go="courses">Start a round</button><button data-go="score">Keep score</button></div></div><div class="grp"><div class="gl">Club</div><div class="gb"><button data-go="club">Clubhouse</button><button data-go="chat">Group chat</button><button data-go="group">A group</button><button data-go="rankings">Rankings</button><button data-go="events">Events</button><button data-go="sports">Sports</button></div></div><div class="grp"><div class="gl">Account</div><div class="gb"><button data-go="account">Account</button><button data-go="history">History</button></div></div></nav><button class="tgo" id="mGo">Take the tour from the start</button></div>
+    <button class="pager prev" data-page="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="pager next" data-page="1" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const phone=$('#phone'), root=document.documentElement;
+const buzz=p=>{try{const on=!navigator.userActivation||navigator.userActivation.isActive||navigator.userActivation.hasBeenActive;if(!on)return;if(navigator.vibrate)navigator.vibrate(p);else{const l=document.getElementById('hapl');l&&l.click()}}catch(e){}};
+const PARENT={match:'follow',chat:'club',group:'club',rankings:'club',sports:'club',events:'club',live:'follow',scorecard:'follow',recap:'follow',score:'follow',courses:'home',games:'home',history:'account'};
+let hist=[];
+const ORDER=['splash','login','setup1','home','invite','join','live','match','follow','courses','games','score','scorecard','recap','club','chat','group','rankings','events','sports','account','history'];
+const MENU_OF={login:'splash',join:'invite',match:'live',games:'courses',scorecard:'score',recap:'score'};
+const CAP={splash:['Getting in','Open the app'],login:['Getting in','Sign in with Apple or a phone number, or watch as a fan'],setup1:['Getting in','Set up your profile: photo, city, tees'],
+home:['Home','Your feed: friends playing live, recent rounds, what is next'],invite:['Getting in','Butch sends you his live round'],join:['Getting in','Join the round or just watch'],
+live:['Play','Watch David vs. Butch live and take a bet'],match:['Play','A match later today, open for bets until tee off'],follow:['Home','Every live and upcoming game in one list'],
+courses:['Play','Start a round: pick a course'],games:['Play','Pick the games for this round'],score:['Play','Keep score: enter each hole once, it counts in every game'],
+scorecard:['Play','The shared scorecard for all four players'],recap:['Play','Round recap: everyone confirms the scores'],club:['Club','The Clubhouse: chats, rankings, clubs and events'],
+chat:['Club','Group chat, where bets can be posted and taken'],group:['Club','A club inside the club'],rankings:['Club','Rankings among friends, locally and on the platform'],
+events:['Club','Club events: join by code or link'],sports:['Club','Weekly pick\'em on other sports'],account:['Account','Your balance, handicap and settings'],history:['Account','Every match you have played']};
+let splashTimer, balance=240, pending=0, bet=null, mode='cash', pts=1240, paySet=false, askThen=null, cur='';
+const MK={front:'Front 9',back:'Back 9',all:'Overall'};
+const B={live:{p:['David','Butch'],scr:'live',chat:'#mchat',lab:'David vs. Butch · live now',taker:'Patrick',mkt:'back',matched:240,waiting:3,n:6,bets:{},taken:{},pool:{front:60,back:80,all:100},
+  sub:'Member to member. A bet waits until another member takes it.',hc:'With handicaps, Butch gets 1 shot.',
+  st:{front:'Final',back:'Live · thru 3',all:'Live · thru 12'},now:{back:'Holes 10 to 18. All square through 3 holes.',all:'All 18 holes. David is 1 UP through 12.'},
+  closed:{front:'Final. David won the front nine 1 UP. This bet is closed.'},
+  offers:{back:[['Nate','NT','p',20,'Butch','heads up'],['Lisa','LS','b',50,'David','with handicaps']],all:[['Burb','BB','',25,'Butch','with handicaps'],['Ray','RC','p',40,'David','heads up']]}},
+ pre:{p:['Nate','Lisa'],scr:'match',chat:'#chat2',lab:'Nate vs. Lisa · today 3:00 PM',taker:'TJ',mkt:'all',matched:120,waiting:5,n:3,bets:{},taken:{},pool:{front:20,back:40,all:60},
+  sub:'Open until they tee off at 3:00 PM. A bet waits until another member takes it.',hc:'With handicaps, Nate gets 4 shots, 2 on each nine.',
+  now:{front:'Holes 1 to 9.',back:'Holes 10 to 18.',all:'All 18 holes.'},closed:{},
+  offers:{front:[['Burb','BB','',20,'Lisa','heads up']],back:[['Ray','RC','p',25,'Nate','heads up'],['Patrick','PA','b',30,'Lisa','with handicaps']],all:[['Burb','BB','',20,'Nate','heads up'],['Patrick','PA','b',50,'Lisa','with handicaps']]}}};
+const G={st:{name:'Shade Tree',sub:'24 members',msgs:[['Lisa','Nate and I tee off at 3 today. Get your bets in before we start.'],['bet','pre:all:0'],['bet','pre:back:0']],
+  re:[['$20 says Nate takes the front nine.','Burb','Post it on the board and I might take Lisa.'],['Who is watching the stream at 3?','Butch','Me. I have Lisa on the back nine.'],['Good luck, you two.','Lisa','Thank you. Nate needs it.']],
+  acts:'<button class="btn ghost" data-go="match">Post a bet</button><button class="btn ghost" data-go="courses">Set up a game</button>',fine:'The club chat. A bet taken here locks on the match board too.'},
+ ss:{name:'Saturday Skins',sub:'8 members',msgs:[['Meta','Saturday round? 8:10 at Sample Golf Course.'],['Butch',"I'm in. Skins and a birdie pot?"],['me','Count me in.'],
+   ['card',()=>`<div class="cbet"><div class="s">Game · Saturday 8:10 AM</div><div class="rank"><div class="av">SS</div><div class="t">Skins and a birdie pot<div class="s">Sample Golf Course · ${U(5)} a skin · 3 of 4 in</div></div><button class="mini" data-sheet data-game="Skins">Set up</button></div></div>`],
+   ['Jamil',"I'm the fourth. Butch, you still owe me from last week."]],
+  re:[['$5 a skin and a birdie pot. Everybody good?','Butch','Good. Money in before the first tee.'],['Who is registering it so the club can bet?','Meta','You are. I will grab us a cart.'],['See you all Saturday.','Jamil','Bring your wallet, Leeks.']],
+  acts:'<button class="btn ghost" data-go="follow" data-f="mine">Register it for bets</button><button class="btn ghost" data-go="rankings">Money by opponent</button>',fine:'A group of friends inside Shade Tree. Register a game 30 minutes ahead to open it for bets.'},
+ gw:{name:'Sunset Links',sub:'Los Angeles · you are visiting',guest:1,msgs:[
+   ['card',()=>`<div class="cbet"><div class="s">Round · Saturday in Los Angeles</div><div class="rank"><div class="av p">DR</div><div class="t">Dre vs. Cole<div class="s">9:00 AM · bets among Sunset Links members</div></div><span>Watch only</span></div></div>`],
+   ['card',()=>`<div class="cbet"><div class="s">Bet · Dre vs. Cole</div><div class="rank"><div class="av">CL</div><div class="t">Cole<div class="s">${U(50)} on Dre · Overall · heads up</div></div><span>Members only</span></div></div>`],
+   ['card',()=>`<div class="cbet"><div class="s">Event · open to Shade Tree members</div><div class="rank"><div class="av b">SL</div><div class="t">Sunset Links in Los Angeles<div class="s">Hosted by Sunset Links</div></div><button class="mini" data-gs="Asked">Ask to join</button></div></div>`]],
+  re:[],acts:'<button class="btn" data-gs="Asked to join">Ask to join</button><button class="btn ghost" data-gs="Challenge sent">Challenge them</button><button class="btn ghost" data-go="group" style="grid-column:1/-1">See the Sunset Links page</button>',fine:'A club in the Shade Tree club. Shade Tree approves each group.'}};
+let grp='st';
+let bets=[],gReady=false,fan=false,gi=0;
+const R=(k,x)=>$(`[data-b="${k}"] ${x}`);
+for(const k in B)$(`[data-b="${k}"]`).innerHTML=`<div class="t">Bet the front 9, back 9 or overall</div><div class="s bsub"></div><div class="segs bm">${Object.keys(MK).map(m=>`<button data-k="${m}">${MK[m]}<small></small></button>`).join('')}</div><div class="bclosed" hidden><div class="s" style="padding:10px 0 4px"></div></div><div class="bopen"><div class="s bnow" style="text-align:center;padding:8px 0 0"></div><div class="boffers"></div><div class="t" style="margin-top:14px">Or post your own</div><div class="bown" hidden><div class="opts">${B[k].p.map((n,i)=>`<button data-n="${n}"${i?'':' class="on"'}>${n}<small>to win</small></button>`).join('')}</div><div class="segs bstyle" data-radio><button class="on">Heads up</button><button>With handicaps</button></div><div class="bhc">${B[k].hc}</div><div class="chips">${[10,25,50,100].map(a=>`<button data-a="${a}"${a===50?' class="on"':''}></button>`).join('')}</div></div><button class="btn bplace"></button><button class="bmore">Change pick, style or amount</button></div>`;
+const U=n=>mode==='free'?n+' pts':'$'+n;
+const money=n=>(n<0?'−':'')+'$'+Math.abs(n).toFixed(2);
+
+function setTheme(t,keep){root.dataset.theme=t;$$('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelector('meta[name=theme-color]').content=t==='dark'?'#24241F':'#E7DFC2';
+  if(!keep)try{localStorage.setItem('st-theme',t)}catch(e){}}
+function go(name,isBack){
+  clearTimeout(splashTimer);if(name==='setup1'&&!isBack)$('#saveProfile').textContent=cur==='account'?'Save':'Continue';if(!isBack&&cur&&cur!==name){hist.push(cur);if(hist.length>40)hist.shift()}cur=name;
+  $$('.sheet').forEach(s=>s.classList.remove('on'));$('#win').classList.remove('on');$$('.screen').forEach(s=>s.classList.toggle('on',s.id===name));$('#toast').classList.remove('on');$('#banner').classList.remove('on');clearTimeout(bannerT);
+  phone.classList.toggle('app',!['splash','login','invite','join','setup1','setup2','setup3'].includes(name));
+  $$('#tabs button[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===(PARENT[name]||name)));
+  {const m=MENU_OF[name]||name;$$('#jump button,#mjump button').forEach(b=>b.classList.toggle('on',b.dataset.go===m));
+   const i=ORDER.indexOf(name),c=CAP[name]||['',''];$('#tStep').textContent='Step '+(i+1)+' of '+ORDER.length+' · '+c[0];$('#tCap').textContent=c[1];
+   $('#mStep').textContent=(i+1)+' of '+ORDER.length;$('#mCap').textContent=c[1];$('#msheet').classList.remove('on');
+   $$('.mswitch button').forEach(b=>b.classList.toggle('on',b.dataset.go===name));}
+  if(name==='splash'){const s=$('#splash');s.classList.remove('play');void s.offsetWidth;s.classList.add('play');
+    s.classList.remove('out');setTimeout(()=>buzz([18,60,28]),1500);}
+}
+function paint(){const free=mode==='free';
+  $$('[data-bal]').forEach(e=>e.textContent=free?Math.round(pts).toLocaleString()+' pts':money(balance));
+  $$('[data-m]').forEach(e=>e.textContent=e.dataset.m.split('|')[free?1:0]);
+  $('#pending').textContent='Pending results · '+money(pending);
+  $$('.chips button').forEach(b=>b.textContent=U(+b.dataset.a));
+  $('#pot').textContent=U(B.live.matched);$('#members').textContent=B.live.n+' matched · '+B.live.waiting+' waiting';$('#cnt2').textContent=B.pre.waiting+' waiting · '+B.pre.n+' matched';$('#openN').textContent=B.pre.waiting+' open';
+  $('#potMk').innerHTML=Object.keys(MK).map(m=>`<div>${MK[m]}<b>${U(B.live.pool[m])}</b>${B.live.closed[m]?'Closed':'Open'}</div>`).join('');for(const k in B)label(k)}
+function setMode(m){mode=m;root.dataset.mode=m;$$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.setmode===m));paint();for(const k in B)offers(k);gameInfo();renderChat()}
+function countTo(from,to){const free=mode==='free',set=v=>{if(free)pts=v;else balance=v},t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900);set(from+(to-from)*(1-Math.pow(1-k,3)));paint();if(k<1)requestAnimationFrame(f);else{set(to);paint()}})(t0)}
+function addTx(label,sub,amt){const d=document.createElement('div');d.className='tx';d.innerHTML=`<div>${label}<small>${sub}</small></div><b>${(amt>0?'+':'')+money(amt)}</b>`;$('#txs').prepend(d);return d}
+function label(k){const c=B[k],b=c.bets[c.mkt],p=R(k,'.bplace'),o=R(k,'.opts .on'),a=+R(k,'.chips .on').dataset.a;p.disabled=!!b;
+  p.textContent=b?(b.by?`Locked · ${U(b.a)} on ${b.pick} vs. ${b.by}`:`Waiting for a taker · ${U(b.a)} on ${b.pick}`):`Post ${U(a)} on ${o.dataset.n} · ${MK[c.mkt]}`;
+  R(k,'.bsub').textContent=b?(b.by?`Matched with ${b.by}. `+(k==='live'?'It pays when both players verify the scores.':'No changes after they tee off at 3:00 PM.'):'Your bet is on hold until a member takes it.'):c.sub}
+function offers(k){const c=B[k],m=c.mkt,b=c.bets[m];let h='';
+  $$(`[data-b="${k}"] .bm button`).forEach(x=>{const y=x.dataset.k;$('small',x).textContent=c.st?c.st[y]:((c.offers[y]||[]).filter((o,i)=>!c.taken[k+':'+y+':'+i]).length+(c.bets[y]&&!c.bets[y].by?1:0))+' open'});
+  if(b)h+=`<div class="rank"><div class="av b">DL</div><div class="t">You<div class="s">${U(b.a)} on ${b.pick} · ${b.style}</div></div><span>${b.by?'Locked with '+b.by:'Waiting'}</span></div>`;
+  (c.offers[m]||[]).forEach((o,i)=>{const key=k+':'+m+':'+i,side=o[4]===c.p[0]?c.p[1]:c.p[0];
+    h+=`<div class="rank"><div class="av ${o[2]}">${o[1]}</div><div class="t">${o[0]}<div class="s">${U(o[3])} on ${o[4]} · ${o[5]}</div></div>${c.taken[key]?'<span>Locked</span>':`<button class="mini" data-take="${key}">Take ${side}</button>`}</div>`});
+  R(k,'.boffers').innerHTML=h}
+function setMkt(k,m){const c=B[k];c.mkt=m;$$(`[data-b="${k}"] .bm button`).forEach(b=>b.classList.toggle('on',b.dataset.k===m));const cl=c.closed[m];R(k,'.bclosed').hidden=!cl;R(k,'.bopen').hidden=!!cl;if(cl)R(k,'.bclosed .s').textContent=cl;R(k,'.bnow').textContent=c.now[m]||'';offers(k);label(k)}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-go],[data-toggle],[data-sheet],[data-like],[data-closewin],[data-closesheet],#themeSeg button,.opts button,.chips button,#fmt button,.bplace,#splash,#invite,[data-open],[data-sendto],[data-radio] button,.sheet');
+  if(!t)return;
+  if(t.matches('[data-closewin]'))$('#win').classList.remove('on');
+  if(t.matches('[data-closesheet]'))$$('.sheet').forEach(s=>s.classList.remove('on'));
+  if(t.classList.contains('sheet')){if(e.target===t)t.classList.remove('on');return}
+  if(t.matches('.back')){const prev=hist.pop();go(prev||t.dataset.go,true);return}
+  if(t.dataset.go){go(t.dataset.go);return}
+  if(t.id==='splash'){if(t.classList.contains('out'))return;buzz([18,60,28]);t.classList.add('out');splashTimer=setTimeout(()=>go('login'),380);return}
+  if(t.id==='invite'){go('join');return}
+  if(t.dataset.open)return $('#'+t.dataset.open).classList.add('on');
+  if(t.dataset.sendto){t.textContent=t.dataset.sendto;t.classList.add('on');buzz(12);return}
+  if(t.matches('[data-radio] button')){$$('button',t.parentNode).forEach(b=>b.classList.toggle('on',b===t));return}
+  if(t.matches('[data-toggle]'))return setTheme(root.dataset.theme==='dark'?'light':'dark');
+  if(t.matches('#themeSeg button'))return setTheme(t.dataset.t);
+  if(t.matches('[data-sheet]'))return $('#sheet').classList.add('on');
+  if(t.matches('[data-like]')){const on=t.classList.toggle('liked'),s=$('span',t);s.textContent=+s.textContent+(on?1:-1);buzz(10);return}
+  if(t.matches('.opts button,.chips button')){const k=t.closest('[data-b]').dataset.b;if(B[k].bets[B[k].mkt])return;$$('button',t.parentNode).forEach(b=>b.classList.toggle('on',b===t));label(k);return}
+  if(t.matches('#fmt button')){t.classList.toggle('on');if(!$('#fmt .on'))t.classList.add('on');gameInfo();return}
+  if(t.matches('.bplace')){const k=t.closest('[data-b]').dataset.b;need(()=>placeBet(k))}
+});
+
+function need(f){if(fan){toast('Fans can watch. Become a member in Account to bet.');return}if(mode==='cash'&&!paySet){askThen=f;$('#askGo').textContent='Save and place the bet';$('#ask').classList.add('on');return}f()}
+function hold(b,l){if(mode==='free'){pts-=b.a;return}balance-=b.a;pending+=b.a;b.held=b.a;b.row=addTx(l,'Held until scores are verified',-b.a)}
+function placeBet(k){const c=B[k],m=c.mkt,o=R(k,'.opts .on'),a=+R(k,'.chips .on').dataset.a,tag=k==='pre'?' (Nate vs. Lisa)':'';
+  const b=c.bets[m]={k,a,pick:o.dataset.n,mkt:m,style:R(k,'.bstyle .on').textContent.toLowerCase(),by:''};buzz(20);
+  hold(b,MK[m]+', '+b.pick+tag);c.waiting++;G.st.msgs.push(['my',b]);paint();offers(k);renderChat();
+  say(k,'You',`${U(a)} on ${b.pick}, ${MK[m].toLowerCase()}. Who wants it?`);
+  setTimeout(()=>{b.by=c.taker;c.waiting--;c.n++;c.matched+=a*2;c.pool[m]+=a*2;bets.push(b);say(k,c.taker,`I'll take that ${U(a)}`);G.st.msgs.push([c.taker,`I'll take that ${U(a)}.`]);paint();offers(k);renderChat();
+    if(cur===c.scr)toast(`${c.taker} took your bet. It is locked.`);buzz([20,40,20])},2600);
+}
+function take(key){const [k,m,i]=key.split(':'),c=B[k],o=c.offers[m][+i],side=o[4]===c.p[0]?c.p[1]:c.p[0],b={k,a:o[3],pick:side,by:o[0],mkt:m};
+  hold(b,MK[m]+', '+side+' vs. '+o[0]);c.taken[key]=1;c.waiting--;c.n++;c.matched+=b.a*2;c.pool[m]+=b.a*2;bets.push(b);G.st.msgs.push(['me',`I'll take ${o[0]}'s ${U(b.a)}. I have ${side}.`]);paint();offers(k);renderChat();
+  say(k,'You',`I'll take ${o[0]}'s ${U(b.a)}. I have ${side}.`);toast(`Locked. ${U(b.a)} on ${side} against ${o[0]}.`);buzz(20)}
+function msgHTML(x){const a=x[0],v=x[1];
+  if(a==='me')return `<div class="bubble me">${v}</div>`;
+  if(a==='card')return v();
+  if(a==='bet'){const [k,m,i]=v.split(':'),c=B[k],o=c.offers[m][+i],side=o[4]===c.p[0]?c.p[1]:c.p[0];
+    return `<div class="cbet"><div class="s">Bet · ${c.lab}</div><div class="rank"><div class="av ${o[2]}">${o[1]}</div><div class="t">${o[0]}<div class="s">${U(o[3])} on ${o[4]} · ${MK[m]} · ${o[5]}</div></div>${c.taken[v]?'<span>Locked</span>':`<button class="mini" data-take="${v}">Take ${side}</button>`}</div></div>`}
+  if(a==='my')return `<div class="cbet"><div class="s">Bet · ${B[v.k].lab}</div><div class="rank"><div class="av b">DL</div><div class="t">You<div class="s">${U(v.a)} on ${v.pick} · ${MK[v.mkt]} · ${v.style}</div></div><span>${v.by?'Locked':'Waiting'}</span></div></div>`;
+  return `<div class="bubble"><b>${a}</b>${v}</div>`}
+function renderChat(down){const g=G[grp];$$('#gTabs button').forEach(b=>b.classList.toggle('on',b.dataset.chat===grp));
+  $('#gHead').textContent='# '+g.name+' · '+g.sub;$('#gmsgs').innerHTML=g.msgs.map(msgHTML).join('');
+  $('#gBox').style.display=g.guest?'none':'';$('#gGuest').hidden=!g.guest;$('#gActs').innerHTML=g.acts;$('#gFine').textContent=g.fine;
+  $$('#chat [data-gs]').forEach(b=>{if(g.sent&&g.sent[b.dataset.gs]){b.textContent=b.dataset.gs;b.classList.add('on')}});
+  if(down){const sc=$('#chat .scroll');sc.scrollTop=sc.scrollHeight}}
+function setF(f){$$('#fTabs button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));$$('[data-fp]').forEach(d=>d.hidden=d.dataset.fp!==f)}
+function setFan(v){fan=v;root.dataset.role=v?'fan':'member';$('#roleSub').textContent='Shade Tree Golf Club · '+(v?'Fan':'Member');$('#roleRow').textContent=v?'Fan · become a member':'Member'}
+function verify(t){if(t.disabled)return;t.disabled=true;t.textContent='Waiting on Butch, Nate and Jamil';$('#vYou').textContent='Confirmed';buzz(12);
+  setTimeout(()=>{$('#vBu').textContent='Confirmed';$('#vHk').textContent='Confirmed'},700);
+  setTimeout(()=>{$('#vJm').textContent='Confirmed';$('#vHead').textContent='Scores verified';$('#vSub').textContent='All four players confirmed. Results are final.';t.textContent='Verified';$('#paidHead').textContent='Paid out';
+    const free=mode==='free',lv=bets.filter(b=>b.k==='live'),had=lv.length,w=lv.filter(b=>b.pick==='David').reduce((x,b)=>x+b.a,0);
+    lv.forEach(b=>{pending-=b.held||0;if(b.row){b.row.querySelector('small').textContent='Settled';if(b.pick==='David')b.row.querySelector('b').textContent='+'+money(b.a)}});bets=bets.filter(b=>b.k!=='live');
+    if(w){$('#winAmt').textContent='+'+U(w);$('#winSub').textContent=free?'Scores verified. Added to your season points.':'Scores verified. In your wallet now.';$('#win').classList.add('on');buzz([30,50,30,50,60]);countTo(free?pts:balance,(free?pts:balance)+w*2)}
+    else{paint();if(cur==='recap')toast(had?'Scores verified. Your bet did not win.':'Scores verified. Results are final.')}},1600)}
+function gameInfo(){const on=$$('#fmt .on');if(on.length===1){const g=GAMES[on[0].textContent.toLowerCase()]||GAMES.skins;$('#gPlayers').textContent=g[0];$('#gStakes').textContent=g[1]?U(g[1])+' '+g[2]:'No stakes'}
+  else{$('#gPlayers').textContent='David, Butch, Nate, Jamil';$('#gStakes').textContent=on.length+' games on one scorecard'}}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-page],[data-step],#saveHole,#askGo,#askFree,.hnext,[data-setmode],[data-open="ask"]');
+  if(!t)return;
+  const shut=()=>$$('.sheet').forEach(s=>s.classList.remove('on'));
+  if(t.dataset.page){const o=ORDER,i=o.indexOf(cur);shut();$('#win').classList.remove('on');go(o[((i<0?0:i)+ +t.dataset.page+o.length)%o.length]);return}
+  if(t.dataset.step){const b=$('b',t.parentNode);b.textContent=Math.max(1,Math.min(12,+b.textContent+ +t.dataset.step));buzz(8);return}
+  if(t.id==='saveHole'){const h=+$('#shole').textContent;$('#saved').textContent=`Hole ${h} saved. 38 watching just saw it.`;$('#shole').textContent=h+1;t.textContent='Save hole '+(h+1);$$('#score .step b').forEach(b=>b.textContent=4);buzz(20);return}
+  if(t.dataset.setmode)return setMode(t.dataset.setmode);
+  if(t.matches('[data-open="ask"]')){$('#askGo').textContent='Save';return}
+  if(t.id==='askGo'||t.id==='askFree'){if(t.id==='askFree')setMode('free');else{paySet=true;$('#payRow').textContent='Cash App'}
+    shut();const f=askThen;askThen=null;if(f)f();return}
+  if(t.matches('.hnext')){if(t.matches('[data-ghin]'))$('#ghinRow').textContent='Requested';if(t.matches('[data-newh]'))$('#ghinRow').textContent='Applied';shut();if(cur==='score')go('recap');if(t.matches('[data-newh]'))toast('Shade Tree will set up your handicap.')}
+});
+let after=null,welcomed=false,bannerT;
+function enter(){const to=after||'home';after=null;go(to);if(to==='live')toast('You are in. Back at the match.');else if(!welcomed){welcomed=true;bannerT=setTimeout(()=>$('#banner').classList.add('on'),1500)}}
+const GAMES={'play golf':['David + 3',0,''],'dogfight':['12 in the group',10,'a player'],'skins':['David, Butch, Nate, Jamil',5,'a skin'],'nassau':['David, Butch, Nate, Jamil',10,'front, back and total'],'wolf':['David, Butch, Nate, Jamil',2,'a point'],'banker':['David, Butch, Nate',2,'a point'],'match play':['David vs. Butch',25,'the match'],'net match':['David vs. Jamil',10,'the match'],'birdie pot':['David, Butch, Nate, Jamil',5,'a player'],'round robin':['David, Butch, Nate, Jamil',5,'a point'],'2 man low ball':['David, Butch, Nate, Jamil',10,'a team'],'2 man scramble':['David, Butch, Nate, Jamil',10,'a team']};
+const GROUND={
+ 'match play':{n:'Match play',who:'David vs. Butch',now:'1 UP',lead:'David 1 UP',res:'Won 2 &amp; 1',amt:25},
+ 'net match':{n:'Net match',who:'David vs. Jamil',now:'All square',lead:'All square vs. Jamil',res:'Lost 1 down',amt:-10},
+ 'skins':{n:'Skins',who:'All four players',now:'2 skins',lead:'2 skins',res:'5 to David · Nate, Jamil and Butch pay',amt:25},
+ 'birdie pot':{n:'Birdie pot',who:'All four players',now:'$40|40 pts',lead:'Birdie pot open',res:'2 birdies',amt:20},
+ 'nassau':{n:'Nassau',who:'All four players',now:'1 UP front',lead:'1 UP on the front',res:'Won front and total',amt:20},
+ 'dogfight':{n:'Dogfight',who:'All four players',now:'12 pts',lead:'12 points',res:'Most points in the group',amt:10}};
+let chosen=['match play','net match','skins','birdie pot'];
+function syncGames(){const gs=chosen.map(k=>GROUND[k]||{n:k.replace(/\b\w/g,c=>c.toUpperCase()),who:'All four players',now:'In play',lead:'In play',res:'Settled on the scorecard',amt:10}),N=gs.length,word=N===1?'game':'games';
+ const v=x=>x.includes('|')?`data-m="${x}"`:'',t=x=>x.includes('|')?x.split('|')[0]:x;
+ $('#scoreGamesN').textContent=N+' '+word+' in this round';
+ $('#scoreGamesList').innerHTML=gs.map(g=>`<div class="tx"><div>${g.n}<small>${g.who}</small></div><b ${v(g.now)}>${t(g.now)}</b></div>`).join('');
+ $('#scoreLead').textContent=chosen.includes('match play')?GROUND['match play'].lead:(gs[0]?gs[0].lead:'');
+ $('#recapN').textContent='Final · '+N+' '+word+' on one scorecard';
+ $('#recapHead').innerHTML=chosen.includes('match play')?'David wins 2 &amp; 1':'David shoots 84';
+ $('#recapGames').innerHTML=gs.map(g=>{const a=g.amt,s=(a<0?'−':'+');return `<div class="tx"><div>${g.n}${g.who.startsWith('David')?' vs. '+g.who.split('vs. ')[1]:''}<small>${g.res}</small></div><b data-m="${s}$${Math.abs(a).toFixed(2)}|${s}${Math.abs(a)} pts">${s}$${Math.abs(a).toFixed(2)}</b></div>`}).join('');
+ paint()}
+function setGameReset(){$('#regSpan').textContent='Register 30 min ahead'}
+function setGame(n){setGameReset();const k=n.toLowerCase(),bs=$$('#fmt button');let b=bs.find(x=>x.textContent.toLowerCase()===k);if(!b){b=bs[0];b.textContent=n}bs.forEach(x=>x.classList.toggle('on',x===b));gReady=false;$('#gConf').textContent='Waiting on players';$('#gGo').textContent='Send to players to confirm';gameInfo()}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-sheet]');if(o)setGame(o.dataset.game||o.firstChild.textContent.trim());
+  const c=e.target.closest('[data-chat]');if(c){grp=c.dataset.chat;renderChat();$('#chat .scroll').scrollTop=0}
+  const f=e.target.closest('[data-f]');if(f)setF(f.dataset.f)},true);
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
+const HANDLED='[data-go],[data-toggle],[data-sheet],[data-like],[data-closewin],[data-closesheet],#themeSeg button,.opts button,.chips button,#fmt button,.bplace,#splash,#invite,[data-open],[data-sendto],[data-radio] button,[data-page],[data-step],#saveHole,#askGo,#askFree,.hnext,[data-setmode],.bm button,[data-take],#gSend,#gGo,#verify,[data-fan],#memberRow,[data-post],#dispGo,#regRow,[data-chat],[data-f],#regBtn,[data-gs]';
+document.addEventListener('click',e=>{
+  const x=e.target.closest('.bm button,[data-take],#gSend,#gGo,#verify,[data-fan],#memberRow,[data-post],#dispGo,#regRow,#regBtn,[data-gs]');
+  if(x){
+    if(x.dataset.k)setMkt(x.closest('[data-b]').dataset.b,x.dataset.k);
+    else if(x.matches('[data-fan]')){setFan(true);go('home');toast('You are in as a fan. Fans watch. Members can bet.')}
+    else if(x.id==='memberRow'){if(fan){setFan(false);toast('You are a member now, for this sample.')}else toast('You are a Shade Tree member.')}
+    else if(x.matches('[data-post]')){if(!x.classList.contains('on')){x.textContent='Posted';x.classList.add('on');G[x.dataset.post].msgs.push(['me','Live now: David vs. Butch, hole 13. Bet now, come on.']);renderChat();buzz(12)}}
+    else if(x.id==='regBtn'){x.disabled=true;x.textContent='Registered · members alerted';$('#regSub').textContent='Saturday · 8:10 AM · open for bets until tee off';G.ss.msgs.push(['me','I registered Saturday for bets. Front 9, back 9 or overall, until we tee off.']);renderChat();toast('Registered. Members can bet until you tee off.');buzz(12)}
+    else if(x.dataset.gs){const g=G[grp];(g.sent||(g.sent={}))[x.dataset.gs]=1;x.textContent=x.dataset.gs;x.classList.add('on');buzz(12)}
+    else if(x.id==='dispGo'){$$('.sheet').forEach(s=>s.classList.remove('on'));$('#vSub').textContent='Hole 11 is disputed. Payouts wait until every player agrees.';toast('Sent to Butch. Payouts are on hold.')}
+    else if(x.id==='regRow'){$('#regSpan').textContent='Registered · members alerted';toast('Registered. Members get an alert and can bet until you tee off.')}
+    else if(x.dataset.take){const k=x.dataset.take;need(()=>take(k))}
+    else if(x.id==='verify')verify(x);
+    else if(x.id==='gSend'){const g=G[grp],r=g.re[(g.i||0)%g.re.length];g.i=(g.i||0)+1;g.msgs.push(['me',r[0]]);renderChat(1);buzz(10);setTimeout(()=>{g.msgs.push([r[1],r[2]]);renderChat(cur==='chat')},1100)}
+    else if(x.id==='gGo'){if(!gReady){gReady=true;$('#gConf').textContent=mode==='free'?'All 4 confirmed':'All 4 confirmed · money in';x.textContent='Tee it up';toast(mode==='free'?'Everyone confirmed the round.':'Everyone confirmed. Money is in before the first tee.');buzz(15)}else{chosen=$$('#fmt .on').map(b=>b.textContent.toLowerCase());if(!chosen.length)chosen=['skins'];syncGames();$$('.sheet').forEach(s=>s.classList.remove('on'));go('score')}}
+    return}
+  if(e.target.closest('#joinIn')){after='live';go('login');return}
+  if(e.target.closest('[data-enter]')){enter();return}
+  if(e.target.closest('#login')&&!e.target.closest('button,a')){enter();return}
+  if(e.target.closest('#saveProfile')){if(hist[hist.length-1]==='account')go('account');else enter();return}
+  if(e.target.closest(HANDLED))return;
+  if(e.target.closest('#clubRank .rank')){go('rankings');return}
+  const tip=e.target.closest('[data-tip]');if(tip){toast(tip.dataset.tip);buzz(8);return}
+  if(e.target.closest('button,.link-row,.field,.story,.rank,.find,.photo')){toast('Sample screen. This opens in the full app.');buzz(8)}
+});
+function say(k,who,what){const c=$(B[k].chat),d=document.createElement('div');d.innerHTML=`<b>${who}</b>${what}`;c.append(d);while(c.children.length>5)c.firstChild.remove()}
+setInterval(()=>{const w=$('#watch');w.textContent=+w.textContent+(Math.random()>.4?1:0)},3000);
+
+function fit(){const w=$('.phone-wrap');if(innerWidth<=560){w.style.transform='';return}
+  const k=Math.min(1,(innerHeight-40)/866);w.style.transform=`scale(${k})`;w.style.margin=`${-(1-k)*422}px ${-(1-k)*195}px`}
+addEventListener('resize',fit);fit();
+let saved='dark';try{saved=localStorage.getItem('st-theme')||'dark'}catch(e){}
+const q=new URLSearchParams(location.search);
+setTheme(q.get('theme')||saved,!!q.get('theme'));setMode(q.get('mode')==='free'?'free':'cash');
+(function(){const par=[4,4,3,5,4,4,3,4,5,4,3,5,4,4,3,4,5,4],d=[5,5,4,6,5,4,4,5,6,4,3,5],b=[5,5,4,6,5,5,4,6,6,4,4,4],hk=[5,6,4,6,5,5,3,5,6,5,4,6],jm=[4,5,4,5,5,4,4,5,6,5,3,5];
+ const row=(n,a,o)=>{let s=0,h='<tr><td>'+n+'</td>';for(let i=o;i<o+9;i++){const v=a[i];if(v!=null)s+=v;const w=(n==='David'||n==='Butch')&&v!=null&&v<(n==='David'?b:d)[i];h+='<td class="'+(w?'w ':'')+(i===12?'cur':'')+'">'+(v??'')+'</td>'}return h+'<td class="tot">'+(s||'')+'</td></tr>'};
+ [0,9].forEach((o,k)=>{let h='<tr><th>Hole</th>';for(let i=o;i<o+9;i++)h+='<th>'+(i+1)+'</th>';h+='<th>'+(k?'In':'Out')+'</th></tr>';$('#sc'+(k+1)).innerHTML=h+row('Par',par,o)+row('David',d,o)+row('Butch',b,o)+row('Nate',hk,o)+row('Jamil',jm,o)})})();
+for(const k in B)setMkt(k,B[k].mkt);
+syncGames();
+if(q.get('show'))setTimeout(()=>$('#'+q.get('show'))?.classList.add('on'),50);
+try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+go(q.get('at')&&$('#'+q.get('at')+'.screen')?q.get('at'):'splash');
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('#tabs button');if(!b)return;b.classList.remove('press');void b.offsetWidth;b.classList.add('press');buzz(10)});
+</script>
+
+<script>
+document.addEventListener('click',e=>{
+ const m=e.target.closest('.bmore');if(m){e.stopImmediatePropagation();const o=m.parentNode.querySelector('.bown');o.hidden=!o.hidden;m.textContent=o.hidden?'Change pick, style or amount':'Hide options';return}
+ if(e.target.closest('#mchip')){e.stopImmediatePropagation();document.getElementById('msheet').classList.toggle('on');return}
+ if(e.target.closest('#tGo,#mGo')){e.stopImmediatePropagation();go('splash');return}
+ const s=document.getElementById('msheet');if(s.classList.contains('on')&&!e.target.closest('#msheet')){e.stopImmediatePropagation();s.classList.remove('on')}
+},true);
+go(cur);
+</script>
+</body>
+</html>
