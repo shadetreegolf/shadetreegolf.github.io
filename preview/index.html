@@ -60,6 +60,8 @@ h2{font:700 20px var(--head);margin:24px 0 8px}
 .lb{font-size:15px;font-weight:600;margin:20px 0 8px}
 /* cover */
 .cover{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;width:100%}
+/* the bar above the cover is as tall as this space below it, so the logo sits in the true middle of the phone */
+.cover.mid{padding-bottom:43px}
 .wm{font:600 22px var(--head);font-stretch:125%;letter-spacing:.26em;margin:24px -.26em 0 0;white-space:nowrap}.gc{font:500 12px var(--head);font-stretch:125%;letter-spacing:.46em;margin:9px -.46em 0 0}
 .cover .mark{width:124px;animation:grow 1.3s cubic-bezier(.6,0,.2,1) both}@keyframes grow{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -145,6 +147,7 @@ h2{font:700 20px var(--head);margin:24px 0 8px}
 @media(max-width:345px){.bar{padding:4px 4px;gap:2px}.bar h1{font-size:18px}}
 @media(max-width:1000px) and (min-width:561px){.side{display:none}}
 @media(max-width:560px){
+ .cover.mid{padding-bottom:29px}
  .side,.stat{display:none}.stage,.wrap{display:block;width:100%;height:100dvh;transform:none!important}
  .phone{border-radius:0;box-shadow:none;padding-top:env(safe-area-inset-top)}.tabs{padding-bottom:max(9px,env(safe-area-inset-bottom))}
  .strip{display:flex;align-items:center;justify-content:center;gap:8px;height:32px;flex:none;background:var(--soft);font-size:13.5px;font-weight:600;color:var(--muted);width:100%}.strip svg{width:17px;height:17px}
@@ -344,7 +347,7 @@ const avg=(n,k)=>{const a=HIS(n).slice(0,k==='all'?32:+k);return sum(a)/a.length
 const RGR={st:['Patrick','Lisa','Burb','Butch','Jamil','David','Ray','Nate','Meta'],bs:['Patrick','Butch','David','Ray'],ss:['Lisa','Burb','Jamil','Nate','David'],sl:['Kevin','Meta','Alex']};
 const H2H={Butch:[12,7,4,1,85],Nate:[7,3,4,0,-40],Jamil:[5,3,2,0,20],Lisa:[4,1,3,0,-35],Ray:[9,6,3,0,60],Patrick:[8,2,6,0,-75],Burb:[3,1,1,1,0],Meta:[6,3,3,0,null],Kevin:[1,0,1,0,null],Alex:[0,0,0,0,null],TJ:[2,2,0,0,15]};
 const R={
-splash:()=>`<button class="cover" data-go="login" aria-label="Open Shade Tree">${MK}<div class="wm">SHADE TREE</div><div class="gc">GOLF CLUB</div></button>`,
+splash:()=>`<button class="cover mid" data-go="login" aria-label="Open Shade Tree">${MK}<div class="wm">SHADE TREE</div><div class="gc">GOLF CLUB</div></button>`,
 login:()=>`<div class="cover" data-go="home" style="animation:fade .4s"><div style="width:104px">${MK.replace('class="mark"','class="mark" style="width:104px;animation:none"')}</div><div class="wm">SHADE TREE</div><div class="gc">GOLF CLUB</div></div><div style="padding:0 22px 26px"><button class="btn" data-go="home">Continue with Apple</button><button class="btn gh" data-go="home">Use my phone number</button><button class="btn gh" data-go="setup">Join the club</button><div class="fine">Paid play only where permitted, 21+.</div></div>`,
 setup:()=>`${bar('Your profile','login')}<div class="scroll"><label class="phl" aria-label="Add your photo">${PH.David?A('David','l'):`<span class="av l" style="background:var(--soft);color:var(--accent)">${I('photo')}</span>`}<span>${PH.David?'Change photo':'Add your photo'}</span><input type="file" accept="image/*" id="pho"></label>
  <label class="fd"><small>Name</small><input value="David Leeks"></label><div class="g2" style="gap:20px"><label class="fd"><small>Age</small><input inputmode="numeric" placeholder="Age"></label><label class="fd"><small>City</small><input value="Atlanta"></label></div>
