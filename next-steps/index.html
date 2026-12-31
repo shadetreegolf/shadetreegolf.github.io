@@ -56,27 +56,26 @@ legend+*{clear:both}
 <main>
 <img class="mark" src="mark.svg" alt="Shade Tree Golf Club">
 <h1>Next Steps</h1>
-<p class="goal">The design is done. Next, a developer turns it into a real app.</p>
+<p class="goal">The design is done. Next, a developer turns it into a real app for iPhone and Android.</p>
 
 <ol class="steps">
 <li class="you"><b>1</b><div><strong>Dave</strong>Looks through the app one more time</div></li>
-<li class="you"><b>2</b><div><strong>Dave</strong>Answers the 7 questions below</div></li>
+<li class="you"><b>2</b><div><strong>Dave</strong>Answers the 6 questions below</div></li>
 <li><b>3</b><div><strong>Arielle</strong>Shares developers to choose from</div></li>
 <li><b>4</b><div><strong>Developers</strong>Send a price and a timeline</div></li>
 <li class="you"><b>5</b><div><strong>Dave</strong>Picks one, signs and pays them directly</div></li>
 </ol>
 <a class="btn" href="../preview/">Open the app</a>
 
-<h2>7 Questions</h2>
+<h2>6 Questions</h2>
 <p class="sub">Tap your answers, then send them to Arielle.</p>
 <form id="f">
 <fieldset data-q="Budget for the first version"><legend>1. What is your budget for the first version?</legend><p class="hint">A range is fine.</p><input class="txt" name="budget" aria-label="Your budget" autocomplete="off"></fieldset>
 <fieldset data-q="Ready by"><legend>2. When do you want members using it?</legend><input class="txt" name="date" aria-label="Your target date" autocomplete="off"></fieldset>
-<fieldset data-q="Phones"><legend>3. Which phones first?</legend><div class="opts" data-type="radio" data-name="phones" data-o="iPhone first|iPhone and Android"></div></fieldset>
-<fieldset data-q="Must have on day one"><legend>4. What must be there on day one?</legend><p class="hint">Tap only what you cannot launch without. The rest comes later.</p><div class="opts" data-type="checkbox" data-name="must" data-o="Groups|New game and scoring|Home feed|Group chat|Tee times|Who owes whom|Rankings|GPS|GHIN handicaps|Bets from people watching|Football picks|Club wallet"></div></fieldset>
-<fieldset data-q="Bet amount"><legend>5. When you play several games, how do you set the bet?</legend><div class="opts" data-type="radio" data-name="bet" data-o="One amount for every game|A different amount for each"></div></fieldset>
-<fieldset data-q="House rules we play"><legend>6. Which of these does your group play?</legend><div class="opts" data-type="checkbox" data-name="rules" data-o="Presses in Nassau|Carryovers in Skins|Neither"></div></fieldset>
-<fieldset data-q="If a player leaves early"><legend>7. If a player leaves early, what happens to the bets?</legend><div class="opts" data-type="radio" data-name="leave" data-o="They pay for holes played|Their bets are off|The group decides"></div></fieldset>
+<fieldset data-q="Must have on day one"><legend>3. What must be there on day one?</legend><p class="hint">Tap only what you cannot launch without. The rest comes later.</p><div class="opts" data-type="checkbox" data-name="must" data-o="Groups|New game and scoring|Home feed|Group chat|Tee times|Who owes whom|Rankings|GPS|GHIN handicaps|Bets from people watching|Football picks|Club wallet"></div></fieldset>
+<fieldset data-q="Bet amount"><legend>4. When you play several games, how do you set the bet?</legend><div class="opts" data-type="radio" data-name="bet" data-o="One amount for every game|A different amount for each"></div></fieldset>
+<fieldset data-q="House rules we play"><legend>5. Which of these does your group play?</legend><div class="opts" data-type="checkbox" data-name="rules" data-o="Presses in Nassau|Carryovers in Skins|Neither"></div></fieldset>
+<fieldset data-q="If a player leaves early"><legend>6. If a player leaves early, what happens to the bets?</legend><div class="opts" data-type="radio" data-name="leave" data-o="They pay for holes played|Their bets are off|The group decides"></div></fieldset>
 
 <h2>What To Have Ready</h2>
 <p class="sub">Check off what you already have.</p>
@@ -95,7 +94,7 @@ legend+*{clear:both}
 </form>
 </main>
 <script>
-const f=document.getElementById('f'),note=document.getElementById('note'),KEY='shade-tree-next-steps';
+const f=document.getElementById('f'),note=document.getElementById('note'),KEY='shade-tree-next-steps-2';
 document.querySelectorAll('.opts').forEach(d=>d.dataset.o.split('|').forEach(o=>{const l=document.createElement('label'),i=document.createElement('input'),s=document.createElement('span');i.type=d.dataset.type;i.name=d.dataset.name;i.value=o;s.textContent=o;l.append(i,s);d.append(l)}));
 const all=[...f.querySelectorAll('input')];
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.length===all.length)all.forEach((i,n)=>{if(i.classList.contains('txt'))i.value=v[n]||'';else i.checked=!!v[n]})}catch(e){}
@@ -103,7 +102,7 @@ f.addEventListener('input',e=>{const t=e.target;
  if(t.name==='rules'&&t.checked)f.querySelectorAll('[name=rules]').forEach(i=>{if(i!==t&&(t.value==='Neither'||i.value==='Neither'))i.checked=false});
  try{localStorage.setItem(KEY,JSON.stringify(all.map(i=>i.classList.contains('txt')?i.value:i.checked)))}catch(e){}});
 f.addEventListener('submit',e=>e.preventDefault());
-function text(){const out=['Shade Tree next steps',''];
+function text(){const out=['Shade Tree next steps','For iPhone and Android',''];
  f.querySelectorAll('fieldset').forEach((q,n)=>{const t=q.querySelector('.txt');const a=t?t.value.trim():[...q.querySelectorAll('input:checked')].map(i=>i.value).join(', ');out.push((n+1)+'. '+q.dataset.q+': '+(a||'not answered yet'))});
  const r=[...document.querySelectorAll('#ready input')];const have=r.filter(i=>i.checked).map(i=>i.value),need=r.filter(i=>!i.checked).map(i=>i.value);
  out.push('','Have: '+(have.join(', ')||'nothing yet'),'Still need: '+(need.join(', ')||'nothing'));return out.join('\n')}
